@@ -1,2435 +1,456 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101a25">
-
-<title>Crown Crest Financial | A More Considered Financial Experience</title>
-<meta name="description" content="Discover Crown Crest Financial, a premium digital financial platform concept. Explore account management, international currency options and investment tools.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102438">
+<title>Crown Crest Financial | Financial Perspectives</title>
+<meta name="description" content="Explore financial education, currency information and personal financial planning with Crown Crest Financial.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
---navy:#101a25;
---navy2:#182737;
---navy3:#223747;
---green:#315e4d;
---green2:#527966;
---gold:#c6a76a;
---cream:#f6f5f0;
---paper:#fbfbf8;
---white:#ffffff;
---ink:#172632;
---muted:#73808a;
---line:#e7e9e4;
---soft:#edf1eb;
---radius:16px;
---shadow:0 24px 70px rgba(16,26,37,.10);
+  --navy:#102438;
+  --gold:#c6a76a;
+  --green:#315e4d;
+  --ivory:#f5f3ee;
+  --ink:#172632;
+  --muted:#596773;
+  --line:#dfe4e5;
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
-
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);line-height:1.7;background:white}
 html{scroll-behavior:smooth}
-
-body{
-font-family:'DM Sans',sans-serif;
-color:var(--ink);
-background:var(--white);
-line-height:1.65;
-overflow-x:hidden;
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button,a,input,select{touch-action:manipulation}
+:focus-visible{outline:3px solid #b38c43;outline-offset:4px}
+.wrap{width:min(1220px,calc(100% - 48px));margin:auto}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(38px,5vw,66px)}
+h2{font-size:clamp(28px,3.4vw,43px)}
+h3{font-size:21px}
+p{color:var(--muted)}
+.topbar{background:var(--navy);color:white;font-size:12px;padding:9px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.navbar{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:42px;height:49px;flex-shrink:0}
+.brand-name{font-family:Georgia,serif;font-size:19px;font-weight:bold;letter-spacing:1px;line-height:1.2}
+.brand-sub{display:block;font-size:10px;letter-spacing:4px;color:var(--green);margin-top:5px}
+nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600}
+nav a:hover{color:var(--green);text-decoration:underline}
+.menu{display:none;border:1px solid var(--line);background:white;padding:8px 13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;background:var(--navy);color:white;border:1px solid var(--navy);font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--green)}
+.btn-light{background:transparent;color:var(--navy)}
+.btn-light:hover{background:var(--ivory)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:20px}
+.hero{background:var(--ivory)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:570px}
+.hero-copy{padding:85px 55px 85px 0;align-self:center}
+.hero-copy p{font-size:17px;max-width:520px}
+.hero-art{background:var(--navy);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:55px;color:white}
+.hero-art svg{width:100%;max-width:380px;margin:auto}
+.hero-art h2{font-size:30px;margin:25px 0 10px}
+.hero-art p{color:#d6dfe5}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.notice{background:#edf1f2;border-bottom:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--navy)}
+section{scroll-margin-top:110px}
+.section{padding:90px 0}
+.intro{max-width:680px;margin-bottom:42px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{border-top:3px solid var(--gold);background:var(--ivory);padding:32px}
+.card svg{width:36px;height:36px;color:var(--green);margin-bottom:22px}
+.card a{color:var(--green);font-weight:700;font-size:14px}
+.dark{background:var(--navy);color:white}
+.dark p{color:#c5d0d9}
+.dark .eyebrow{color:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.currency-list{border-top:1px solid #526274}
+.currency-row{display:flex;align-items:center;gap:18px;border-bottom:1px solid #526274;padding:22px 0}
+.symbol{width:55px;height:55px;display:grid;place-items:center;border:1px solid #74818e;color:var(--gold);font-family:Georgia,serif;font-size:28px}
+.currency-row strong{display:block}
+.currency-row small{color:#c5d0d9}
+.currency-code{margin-left:auto;color:var(--gold);font-weight:bold}
+.calculator{background:var(--ivory);padding:32px;border:1px solid var(--line)}
+.calculator label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.calculator input,.calculator select{width:100%;padding:12px;border:1px solid #aab5bd;background:white;border-radius:0;margin-bottom:17px;color:var(--ink)}
+.result{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.result strong{display:block;font-size:34px;color:var(--green);overflow-wrap:anywhere}
+.result small{color:var(--muted)}
+.security-list{padding:0;list-style:none}
+.security-list li{border-bottom:1px solid var(--line);padding:18px 0}
+.security-list strong{display:block;margin-bottom:5px}
+.faq{max-width:850px;margin:auto}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:15px 0 0}
+.support-panel{background:var(--ivory);padding:40px}
+footer{background:#0c1b2a;color:white;padding:60px 0 25px}
+footer p,footer a{color:#c5d0d9;font-size:13px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer-links a{display:block;margin:12px 0}
+.footer-bottom{border-top:1px solid #425160;padding-top:20px;margin-top:35px;font-size:12px;color:#c5d0d9}
+@media(max-width:850px){
+ .wrap{width:calc(100% - 36px)}
+ .navbar{min-height:76px}
+ .menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ .hero-grid,.split{grid-template-columns:1fr;gap:30px}
+ .hero-copy{padding:55px 0 15px}
+ .hero-art{padding:35px;min-height:340px;margin-bottom:24px}
+ .hero-art svg{max-width:220px}
+ .cards{grid-template-columns:1fr}
+ .section{padding:60px 0}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-grid>div:first-child{grid-column:1/-1}
 }
-
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-button,input{font-family:inherit}
-
-.container{
-width:min(1190px,calc(100% - 52px));
-margin:auto;
-}
-
-.section{
-padding:110px 0;
-}
-
-.eyebrow{
-font-size:10px;
-font-weight:700;
-letter-spacing:2.2px;
-text-transform:uppercase;
-color:var(--green2);
-}
-
-.gold-line{
-width:35px;
-height:2px;
-background:var(--gold);
-display:inline-block;
-vertical-align:middle;
-margin-right:10px;
-}
-
-h1,h2,h3,h4{
-font-family:'Manrope',sans-serif;
-}
-
-.btn{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-padding:14px 23px;
-border-radius:5px;
-font-size:12px;
-font-weight:700;
-transition:.25s ease;
-border:1px solid transparent;
-}
-
-.btn-dark{
-background:var(--navy);
-color:white;
-}
-
-.btn-dark:hover{
-background:var(--green);
-transform:translateY(-2px);
-}
-
-.btn-light{
-background:white;
-color:var(--navy);
-border-color:#e1e5e0;
-}
-
-.btn-light:hover{
-border-color:var(--gold);
-}
-
-.btn-gold{
-background:var(--gold);
-color:var(--navy);
-}
-
-.btn-gold:hover{
-background:#d7bb85;
-transform:translateY(-2px);
-}
-
-.arrow{font-size:16px}
-
-/* ANNOUNCEMENT */
-
-.announcement{
-background:var(--navy);
-color:#d5ddd9;
-text-align:center;
-padding:9px 15px;
-font-size:10px;
-letter-spacing:.35px;
-}
-
-.announcement span{
-color:#e0c58d;
-font-weight:700;
-margin-right:6px;
-}
-
-/* HEADER */
-
-header{
-position:sticky;
-top:0;
-z-index:1000;
-background:rgba(255,255,255,.96);
-backdrop-filter:blur(18px);
-border-bottom:1px solid var(--line);
-}
-
-.navbar{
-height:86px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
-}
-
-.brand-symbol{
-width:43px;
-height:43px;
-border:1px solid #c7b17f;
-display:grid;
-place-items:center;
-color:var(--green);
-font-family:'Manrope',sans-serif;
-font-size:23px;
-font-weight:800;
-position:relative;
-}
-
-.brand-symbol:after{
-content:"";
-position:absolute;
-inset:4px;
-border:1px solid #e6ddc7;
-}
-
-.brand-name{
-font-family:'Manrope',sans-serif;
-font-size:15px;
-font-weight:800;
-letter-spacing:1.1px;
-line-height:1.3;
-}
-
-.brand-sub{
-display:block;
-font-size:9px;
-letter-spacing:3px;
-color:#8b927f;
-font-weight:700;
-margin-top:3px;
-}
-
-.nav-links{
-display:flex;
-align-items:center;
-gap:29px;
-}
-
-.nav-links a{
-font-size:11px;
-font-weight:600;
-color:#596772;
-transition:.2s;
-}
-
-.nav-links a:hover{
-color:var(--green);
-}
-
-.nav-right{
-display:flex;
-align-items:center;
-gap:21px;
-}
-
-.sign-in{
-font-size:11px;
-font-weight:700;
-}
-
-.nav-right .btn{
-padding:12px 18px;
-font-size:11px;
-}
-
-.menu-toggle{
-display:none;
-background:none;
-border:0;
-font-size:25px;
-color:var(--navy);
-}
-
-/* HERO */
-
-.hero{
-background:var(--cream);
-position:relative;
-overflow:hidden;
-padding:92px 0 105px;
-}
-
-.hero:before{
-content:"";
-position:absolute;
-width:550px;
-height:550px;
-border:1px solid rgba(198,167,106,.17);
-border-radius:50%;
-right:-180px;
-top:-220px;
-}
-
-.hero:after{
-content:"";
-position:absolute;
-width:400px;
-height:400px;
-border:1px solid rgba(198,167,106,.12);
-border-radius:50%;
-right:-100px;
-top:-145px;
-}
-
-.hero-grid{
-display:grid;
-grid-template-columns:1fr 1.05fr;
-align-items:center;
-gap:65px;
-position:relative;
-z-index:2;
-}
-
-.hero-copy .eyebrow{
-display:flex;
-align-items:center;
-}
-
-.hero h1{
-font-size:clamp(44px,5.5vw,70px);
-line-height:1.08;
-letter-spacing:-3.5px;
-font-weight:700;
-margin:23px 0;
-max-width:600px;
-}
-
-.hero h1 span{
-color:var(--green);
-}
-
-.hero-description{
-font-size:15px;
-line-height:1.95;
-color:#687680;
-max-width:490px;
-}
-
-.hero-actions{
-display:flex;
-align-items:center;
-gap:13px;
-margin-top:31px;
-flex-wrap:wrap;
-}
-
-.hero-footnote{
-display:flex;
-align-items:center;
-gap:10px;
-margin-top:32px;
-color:#79847f;
-font-size:10px;
-}
-
-.status-dot{
-width:7px;
-height:7px;
-background:var(--green2);
-border-radius:50%;
-}
-
-/* HERO BANKING VISUAL */
-
-.visual-stage{
-position:relative;
-min-height:480px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.visual-orbit{
-position:absolute;
-width:450px;
-height:450px;
-border:1px solid rgba(49,94,77,.13);
-border-radius:50%;
-}
-
-.visual-orbit:after{
-content:"";
-position:absolute;
-inset:35px;
-border:1px solid rgba(198,167,106,.2);
-border-radius:50%;
-}
-
-.bank-window{
-position:relative;
-z-index:3;
-width:100%;
-max-width:455px;
-background:white;
-border:1px solid #e6e8e2;
-border-radius:12px;
-padding:25px;
-box-shadow:0 35px 85px rgba(20,36,45,.15);
-}
-
-.window-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
-}
-
-.window-brand{
-font-family:'Manrope',sans-serif;
-font-size:12px;
-font-weight:800;
-letter-spacing:1px;
-}
-
-.preview-badge{
-font-size:8px;
-letter-spacing:1px;
-font-weight:800;
-padding:7px 9px;
-background:#edf2ed;
-color:var(--green);
-border-radius:3px;
-}
-
-.account-label{
-font-size:10px;
-color:#89928e;
-}
-
-.account-balance{
-font-family:'Manrope',sans-serif;
-font-size:34px;
-font-weight:800;
-letter-spacing:-1px;
-margin:4px 0;
-}
-
-.account-meta{
-display:flex;
-justify-content:space-between;
-color:#8a948e;
-font-size:10px;
-}
-
-.account-card{
-background:linear-gradient(125deg,#142637,#24433e);
-color:white;
-border-radius:9px;
-padding:22px;
-position:relative;
-overflow:hidden;
-margin-top:20px;
-min-height:138px;
-}
-
-.account-card:before{
-content:"";
-position:absolute;
-width:190px;
-height:190px;
-border:1px solid rgba(255,255,255,.13);
-border-radius:50%;
-right:-65px;
-top:-100px;
-}
-
-.account-card:after{
-content:"";
-position:absolute;
-width:130px;
-height:130px;
-border:1px solid rgba(198,167,106,.3);
-border-radius:50%;
-right:-25px;
-top:-68px;
-}
-
-.card-label{
-font-size:9px;
-color:#c5d0cc;
-letter-spacing:1px;
-}
-
-.card-value{
-font-family:'Manrope',sans-serif;
-font-size:24px;
-font-weight:700;
-margin:10px 0 17px;
-}
-
-.card-bottom{
-display:flex;
-justify-content:space-between;
-font-size:9px;
-color:#d3ded7;
-}
-
-.quick-actions{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-margin:21px 0;
-}
-
-.quick-action{
-text-align:center;
-padding:12px 3px;
-background:#f6f7f3;
-border-radius:7px;
-}
-
-.quick-icon{
-width:30px;
-height:30px;
-margin:0 auto 7px;
-background:white;
-border:1px solid #e8eae4;
-display:grid;
-place-items:center;
-border-radius:7px;
-color:var(--green);
-font-size:15px;
-}
-
-.quick-action span{
-font-size:9px;
-color:#66736e;
-font-weight:600;
-}
-
-.window-bottom{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:13px;
-}
-
-.window-panel{
-border:1px solid #eceee8;
-padding:13px;
-border-radius:7px;
-}
-
-.panel-title{
-font-size:9px;
-font-weight:800;
-margin-bottom:12px;
-}
-
-.transaction{
-display:flex;
-justify-content:space-between;
-font-size:9px;
-padding:7px 0;
-border-bottom:1px solid #f0f1ed;
-}
-
-.transaction:last-child{border:0}
-
-.transaction strong{
-font-size:9px;
-}
-
-.positive{color:var(--green)}
-.negative{color:#9b6b5c}
-
-.mini-chart{
-width:100%;
-height:68px;
-}
-
-.chart-caption{
-display:flex;
-justify-content:space-between;
-font-size:8px;
-color:#9ba29d;
-}
-
-.floating-tag{
-position:absolute;
-z-index:4;
-background:white;
-border:1px solid #e7e9e3;
-padding:13px 17px;
-border-radius:6px;
-box-shadow:0 12px 35px rgba(20,36,45,.09);
-}
-
-.tag-one{
-left:-20px;
-top:85px;
-}
-
-.tag-two{
-right:-15px;
-bottom:80px;
-}
-
-.tag-label{
-font-size:8px;
-color:#8c9690;
-}
-
-.tag-value{
-font-size:12px;
-font-weight:800;
-color:var(--green);
-}
-
-/* TRUST STRIP */
-
-.trust-strip{
-border-bottom:1px solid var(--line);
-border-top:1px solid var(--line);
-padding:25px 0;
-}
-
-.trust-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:20px;
-}
-
-.trust-item{
-display:flex;
-align-items:center;
-gap:12px;
-}
-
-.trust-icon{
-width:37px;
-height:37px;
-display:grid;
-place-items:center;
-background:#f0f3ee;
-color:var(--green);
-border-radius:50%;
-font-size:15px;
-}
-
-.trust-item strong{
-display:block;
-font-size:11px;
-}
-
-.trust-item small{
-font-size:9px;
-color:var(--muted);
-}
-
-/* SECTION HEADINGS */
-
-.section-heading{
-max-width:650px;
-margin-bottom:48px;
-}
-
-.section-heading h2{
-font-size:clamp(32px,4vw,47px);
-line-height:1.18;
-letter-spacing:-2px;
-margin:15px 0;
-}
-
-.section-heading p{
-font-size:14px;
-color:var(--muted);
-line-height:1.9;
-max-width:560px;
-}
-
-.center-heading{
-text-align:center;
-margin-left:auto;
-margin-right:auto;
-}
-
-.center-heading p{
-margin:auto;
-}
-
-/* BANKING SERVICES */
-
-.banking-section{
-background:white;
-}
-
-.banking-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:17px;
-}
-
-.banking-card{
-border:1px solid var(--line);
-padding:29px;
-border-radius:9px;
-background:white;
-transition:.3s;
-position:relative;
-overflow:hidden;
-}
-
-.banking-card:hover{
-transform:translateY(-5px);
-border-color:#c8d4ca;
-box-shadow:var(--shadow);
-}
-
-.card-icon{
-width:45px;
-height:45px;
-background:#eff3ed;
-color:var(--green);
-display:grid;
-place-items:center;
-border-radius:7px;
-font-size:19px;
-margin-bottom:25px;
-}
-
-.banking-card h3{
-font-size:17px;
-margin-bottom:10px;
-}
-
-.banking-card p{
-font-size:12px;
-line-height:1.9;
-color:var(--muted);
-}
-
-.card-link{
-display:inline-flex;
-align-items:center;
-gap:8px;
-font-size:10px;
-font-weight:800;
-color:var(--green);
-margin-top:22px;
-}
-
-/* INTERNATIONAL */
-
-.international{
-background:var(--navy);
-color:white;
-position:relative;
-overflow:hidden;
-}
-
-.international:before{
-content:"";
-position:absolute;
-width:650px;
-height:650px;
-border:1px solid rgba(198,167,106,.15);
-border-radius:50%;
-right:-240px;
-top:-220px;
-}
-
-.international-grid{
-display:grid;
-grid-template-columns:1fr .9fr;
-gap:85px;
-align-items:center;
-position:relative;
-z-index:2;
-}
-
-.international .eyebrow{
-color:#d3bd8c;
-}
-
-.international h2{
-font-size:clamp(34px,4.3vw,50px);
-line-height:1.18;
-letter-spacing:-2px;
-margin:17px 0 23px;
-}
-
-.international-copy p{
-color:#b9c6c7;
-font-size:13px;
-line-height:2;
-max-width:490px;
-}
-
-.currency-box{
-background:#192a39;
-border:1px solid rgba(255,255,255,.12);
-border-radius:10px;
-padding:27px;
-}
-
-.currency-heading{
-font-size:10px;
-letter-spacing:1.3px;
-color:#c8d2cc;
-font-weight:700;
-margin-bottom:16px;
-}
-
-.currency-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:18px 0;
-border-bottom:1px solid rgba(255,255,255,.1);
-}
-
-.currency-row:last-child{border:0}
-
-.currency-left{
-display:flex;
-align-items:center;
-gap:14px;
-}
-
-.currency-symbol{
-width:42px;
-height:42px;
-border:1px solid rgba(255,255,255,.2);
-display:grid;
-place-items:center;
-color:#d9c18f;
-font-size:19px;
-border-radius:7px;
-}
-
-.currency-left strong{
-display:block;
-font-size:12px;
-}
-
-.currency-left small{
-display:block;
-font-size:9px;
-color:#a6b7b9;
-}
-
-.currency-code{
-font-size:11px;
-font-weight:800;
-color:#d8c18e;
-}
-
-/* DIGITAL EXPERIENCE */
-
-.experience{
-background:var(--cream);
-}
-
-.experience-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-align-items:center;
-gap:80px;
-}
-
-.experience-copy h2{
-font-size:clamp(33px,4vw,46px);
-line-height:1.2;
-letter-spacing:-1.8px;
-margin:15px 0 20px;
-}
-
-.experience-copy>p{
-font-size:13px;
-color:var(--muted);
-line-height:2;
-}
-
-.feature-list{
-margin-top:28px;
-display:grid;
-gap:17px;
-}
-
-.feature{
-display:flex;
-gap:13px;
-align-items:flex-start;
-}
-
-.feature-check{
-width:27px;
-height:27px;
-border-radius:50%;
-background:#e2eae1;
-color:var(--green);
-display:grid;
-place-items:center;
-font-size:12px;
-flex-shrink:0;
-}
-
-.feature strong{
-display:block;
-font-size:12px;
-margin-bottom:3px;
-}
-
-.feature small{
-font-size:10px;
-color:var(--muted);
-}
-
-.phone-stage{
-min-height:440px;
-background:#e8eae2;
-border-radius:14px;
-display:flex;
-align-items:center;
-justify-content:center;
-position:relative;
-overflow:hidden;
-}
-
-.phone-stage:before{
-content:"";
-position:absolute;
-width:340px;
-height:340px;
-border:1px solid rgba(49,94,77,.15);
-border-radius:50%;
-}
-
-.phone{
-width:225px;
-background:#101a25;
-border-radius:29px;
-padding:8px;
-box-shadow:0 30px 65px rgba(16,26,37,.24);
-position:relative;
-z-index:2;
-transform:rotate(-3deg);
-}
-
-.phone-screen{
-background:#fbfcf9;
-border-radius:22px;
-padding:19px 13px;
-min-height:365px;
-}
-
-.phone-notch{
-width:60px;
-height:13px;
-background:#101a25;
-border-radius:20px;
-margin:-13px auto 18px;
-}
-
-.phone-brand{
-font-family:'Manrope',sans-serif;
-font-size:10px;
-font-weight:800;
-text-align:center;
-letter-spacing:1px;
-}
-
-.phone-welcome{
-font-size:9px;
-color:#8a948d;
-margin-top:24px;
-}
-
-.phone-balance{
-font-family:'Manrope',sans-serif;
-font-size:24px;
-font-weight:800;
-margin:5px 0 17px;
-}
-
-.phone-account{
-background:var(--navy);
-color:white;
-padding:16px;
-border-radius:9px;
-}
-
-.phone-account small{
-font-size:8px;
-color:#c3d0c9;
-}
-
-.phone-account strong{
-display:block;
-font-size:17px;
-margin:7px 0;
-}
-
-.phone-buttons{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:7px;
-margin:17px 0;
-}
-
-.phone-button{
-background:#edf1eb;
-padding:12px 2px;
-text-align:center;
-border-radius:6px;
-font-size:8px;
-color:var(--green);
-font-weight:700;
-}
-
-.phone-activity{
-background:white;
-padding:12px;
-border:1px solid #eceee8;
-border-radius:7px;
-}
-
-.phone-activity strong{
-font-size:9px;
-display:block;
-margin-bottom:10px;
-}
-
-.phone-line{
-display:flex;
-justify-content:space-between;
-font-size:8px;
-padding:7px 0;
-border-bottom:1px solid #f0f1ed;
-}
-
-.phone-line:last-child{border:0}
-
-/* INVESTMENTS */
-
-.investment-grid{
-display:grid;
-grid-template-columns:.85fr 1.15fr;
-gap:70px;
-align-items:center;
-}
-
-.investment-copy h2{
-font-size:clamp(33px,4vw,46px);
-line-height:1.2;
-letter-spacing:-1.8px;
-margin:15px 0 20px;
-}
-
-.investment-copy p{
-font-size:13px;
-line-height:2;
-color:var(--muted);
-}
-
-.market-card{
-border:1px solid var(--line);
-border-radius:11px;
-padding:25px;
-background:white;
-box-shadow:0 18px 50px rgba(16,26,37,.06);
-}
-
-.market-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:22px;
-}
-
-.market-top strong{
-font-size:13px;
-}
-
-.simulated{
-background:#f4efe4;
-color:#947a4d;
-padding:6px 9px;
-font-size:8px;
-font-weight:800;
-letter-spacing:.8px;
-border-radius:3px;
-}
-
-.market-row{
-display:grid;
-grid-template-columns:1.2fr .8fr .6fr;
-align-items:center;
-padding:16px 0;
-border-bottom:1px solid var(--line);
-}
-
-.market-row:last-of-type{border:0}
-
-.market-name strong{
-display:block;
-font-size:12px;
-}
-
-.market-name small{
-font-size:9px;
-color:var(--muted);
-}
-
-.market-price{
-font-size:11px;
-font-weight:700;
-}
-
-.market-change{
-font-size:10px;
-font-weight:800;
-text-align:right;
-color:var(--green);
-}
-
-.market-note{
-font-size:9px;
-color:#8c9690;
-line-height:1.8;
-border-top:1px solid var(--line);
-padding-top:14px;
-margin-top:8px;
-}
-
-/* SAVINGS */
-
-.savings{
-background:#f4f5ef;
-}
-
-.savings-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:60px;
-align-items:center;
-}
-
-.savings-art{
-background:var(--green);
-min-height:330px;
-border-radius:12px;
-padding:38px;
-color:white;
-position:relative;
-overflow:hidden;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-}
-
-.savings-art:before{
-content:"";
-position:absolute;
-width:330px;
-height:330px;
-border:1px solid rgba(255,255,255,.18);
-border-radius:50%;
-right:-100px;
-top:-100px;
-}
-
-.savings-art:after{
-content:"";
-position:absolute;
-width:230px;
-height:230px;
-border:1px solid rgba(198,167,106,.45);
-border-radius:50%;
-right:-50px;
-top:-50px;
-}
-
-.savings-art small{
-font-size:9px;
-letter-spacing:2px;
-color:#d7dfd6;
-position:relative;
-z-index:2;
-}
-
-.savings-art h3{
-font-size:33px;
-line-height:1.2;
-max-width:310px;
-position:relative;
-z-index:2;
-}
-
-.savings-art span{
-font-size:10px;
-color:#d2ddd3;
-position:relative;
-z-index:2;
-}
-
-.savings-copy h2{
-font-size:clamp(32px,4vw,43px);
-line-height:1.2;
-letter-spacing:-1.7px;
-margin:15px 0 20px;
-}
-
-.savings-copy p{
-font-size:13px;
-color:var(--muted);
-line-height:2;
-}
-
-/* SECURITY */
-
-.security-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:75px;
-align-items:center;
-}
-
-.security-copy h2{
-font-size:clamp(33px,4vw,46px);
-line-height:1.2;
-letter-spacing:-1.8px;
-margin:15px 0 20px;
-}
-
-.security-copy p{
-font-size:13px;
-color:var(--muted);
-line-height:2;
-}
-
-.security-panel{
-background:#f1f4ef;
-padding:28px;
-border-radius:10px;
-}
-
-.security-row{
-display:flex;
-gap:15px;
-padding:18px 0;
-border-bottom:1px solid #dfe6dd;
-}
-
-.security-row:last-child{border:0}
-
-.security-icon{
-width:37px;
-height:37px;
-background:white;
-border-radius:7px;
-display:grid;
-place-items:center;
-color:var(--green);
-flex-shrink:0;
-}
-
-.security-row strong{
-display:block;
-font-size:12px;
-}
-
-.security-row p{
-font-size:10px;
-color:var(--muted);
-margin-top:4px;
-}
-
-/* SUPPORT */
-
-.support{
-background:var(--navy);
-color:white;
-}
-
-.support-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:65px;
-align-items:center;
-}
-
-.support .eyebrow{color:#d7bf8c}
-
-.support h2{
-font-size:clamp(33px,4vw,45px);
-line-height:1.2;
-letter-spacing:-1.8px;
-margin:15px 0;
-}
-
-.support-copy p{
-font-size:13px;
-line-height:2;
-color:#bdc9c9;
-max-width:470px;
-}
-
-.support-box{
-border:1px solid rgba(255,255,255,.15);
-background:#192b39;
-padding:27px;
-border-radius:9px;
-}
-
-.support-box h3{
-font-size:17px;
-margin-bottom:8px;
-}
-
-.support-box p{
-font-size:11px;
-color:#b8c5c5;
-line-height:1.8;
-}
-
-.support-link{
-display:inline-block;
-margin-top:20px;
-font-size:11px;
-font-weight:700;
-color:#ddc38e;
-}
-
-/* FAQ */
-
-.faq{
-background:var(--cream);
-}
-
-.faq-wrap{
-max-width:800px;
-margin:auto;
-}
-
-.faq-item{
-border-bottom:1px solid #e0e4dc;
-}
-
-.faq-question{
-width:100%;
-padding:21px 0;
-display:flex;
-align-items:center;
-justify-content:space-between;
-text-align:left;
-border:0;
-background:transparent;
-font-size:13px;
-font-weight:700;
-color:var(--ink);
-}
-
-.faq-question span{
-font-size:20px;
-color:var(--green);
-}
-
-.faq-answer{
-display:none;
-font-size:12px;
-line-height:1.9;
-color:var(--muted);
-padding:0 30px 20px 0;
-}
-
-.faq-item.open .faq-answer{display:block}
-
-/* FINAL CTA */
-
-.final-cta{
-padding:95px 0;
-text-align:center;
-background:white;
-}
-
-.final-cta h2{
-font-size:clamp(32px,4vw,47px);
-letter-spacing:-1.8px;
-line-height:1.2;
-max-width:690px;
-margin:17px auto;
-}
-
-.final-cta p{
-max-width:520px;
-margin:0 auto 26px;
-font-size:13px;
-color:var(--muted);
-}
-
-/* FOOTER */
-
-footer{
-background:#0d1721;
-color:white;
-padding:65px 0 25px;
-}
-
-.footer-grid{
-display:grid;
-grid-template-columns:1.5fr 1fr 1fr 1fr;
-gap:45px;
-padding-bottom:45px;
-}
-
-footer .brand-name{color:white}
-footer .brand-sub{color:#9daaa4}
-
-.footer-about p{
-font-size:11px;
-color:#aab7b5;
-line-height:1.9;
-max-width:280px;
-margin-top:18px;
-}
-
-.footer-column strong{
-display:block;
-font-size:11px;
-margin-bottom:17px;
-}
-
-.footer-column a{
-display:block;
-font-size:10px;
-color:#aab7b5;
-margin:12px 0;
-transition:.2s;
-}
-
-.footer-column a:hover{color:#e0c48e}
-
-.legal-notice{
-border:1px solid rgba(255,255,255,.12);
-background:#142331;
-padding:17px;
-border-radius:5px;
-font-size:10px;
-color:#bdc9c8;
-line-height:1.8;
-margin-bottom:28px;
-}
-
-.legal-notice strong{color:#e0c48e}
-
-.footer-bottom{
-border-top:1px solid rgba(255,255,255,.12);
-padding-top:22px;
-display:flex;
-justify-content:space-between;
-gap:15px;
-font-size:9px;
-color:#9daaa8;
-}
-
-/* REVEAL ANIMATION */
-
-.reveal{
-opacity:0;
-transform:translateY(20px);
-transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible{
-opacity:1;
-transform:translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px){
-
-.nav-links{gap:17px}
-.hero-grid{gap:35px}
-.international-grid,.experience-grid,.investment-grid,.savings-grid,.security-grid,.support-grid{gap:40px}
-.floating-tag{display:none}
-
-}
-
-@media(max-width:760px){
-
-.container{
-width:calc(100% - 36px);
-}
-
-.section{padding:78px 0}
-
-.announcement{
-font-size:9px;
-}
-
-.navbar{height:73px}
-
-.brand-symbol{
-width:37px;
-height:37px;
-}
-
-.brand-name{font-size:13px}
-
-.nav-links{
-display:none;
-position:absolute;
-top:73px;
-left:0;
-right:0;
-background:white;
-padding:18px 25px;
-border-bottom:1px solid var(--line);
-flex-direction:column;
-align-items:stretch;
-gap:0;
-}
-
-.nav-links.show{display:flex}
-
-.nav-links a{
-padding:13px 0;
-border-bottom:1px solid var(--line);
-}
-
-.nav-links a:last-child{border:0}
-
-.menu-toggle{display:block}
-
-.nav-right{gap:12px}
-.nav-right .sign-in{display:none}
-.nav-right .btn{padding:10px 13px;font-size:10px}
-
-.hero{padding:66px 0 65px}
-
-.hero-grid{
-grid-template-columns:1fr;
-gap:40px;
-}
-
-.hero h1{
-font-size:46px;
-letter-spacing:-2.5px;
-}
-
-.hero-description{font-size:13px}
-
-.visual-stage{min-height:410px}
-
-.bank-window{padding:18px}
-
-.account-balance{font-size:28px}
-
-.tag-one,.tag-two{display:none}
-
-.trust-grid{
-grid-template-columns:1fr 1fr;
-gap:20px;
-}
-
-.trust-item strong{font-size:10px}
-
-.banking-grid{grid-template-columns:1fr 1fr}
-
-.banking-card{padding:20px}
-
-.international-grid,
-.experience-grid,
-.investment-grid,
-.savings-grid,
-.security-grid,
-.support-grid{
-grid-template-columns:1fr;
-gap:35px;
-}
-
-.international h2,
-.experience-copy h2,
-.investment-copy h2,
-.savings-copy h2,
-.security-copy h2,
-.support h2{
-font-size:36px;
-}
-
-.phone-stage{min-height:420px}
-
-.savings-art{min-height:290px}
-
-.footer-grid{
-grid-template-columns:1fr 1fr;
-gap:30px;
-}
-
-.footer-about{grid-column:1/-1}
-
-.footer-bottom{flex-direction:column}
-
-}
-
-@media(max-width:420px){
-
-.hero h1{font-size:39px}
-
-.hero-actions .btn{
-width:100%;
-}
-
-.visual-stage{min-height:365px}
-
-.bank-window{padding:13px}
-
-.account-balance{font-size:24px}
-
-.quick-actions{gap:5px}
-
-.quick-action span{font-size:8px}
-
-.window-bottom{grid-template-columns:1fr}
-
-.window-panel:last-child{display:none}
-
-.trust-grid{gap:16px}
-
-.banking-grid{grid-template-columns:1fr}
-
-.market-card{padding:16px}
-
-.market-row{grid-template-columns:1.1fr .8fr .6fr}
-
-.market-name strong{font-size:10px}
-
-.market-price,.market-change{font-size:9px}
-
-.footer-grid{gap:25px}
-
-}
-
 @media(prefers-reduced-motion:reduce){
-
-html{scroll-behavior:auto}
-
-*,*::before,*::after{
-animation-duration:.01ms!important;
-transition-duration:.01ms!important;
-}
-
-.reveal{
-opacity:1;
-transform:none;
-}
-
+ html{scroll-behavior:auto}
 }
 </style>
 </head>
 
 <body>
 
-<div class="announcement">
-<span>PLATFORM PREVIEW</span>
-Explore the Crown Crest Financial digital experience.
+<div class="topbar">
+ <div class="wrap">
+  <span>Financial information &amp; planning</span>
+  <a href="#support">Help and support</a>
+ </div>
 </div>
 
 <header>
-<div class="container navbar">
-
-<a href="#" class="brand" aria-label="Crown Crest Financial home">
-<div class="brand-symbol">C</div>
-<div>
-<div class="brand-name">CROWN CREST</div>
-<span class="brand-sub">FINANCIAL</span>
-</div>
-</a>
-
-<nav class="nav-links" id="navLinks">
-<a href="#banking">Personal banking</a>
-<a href="#international">International</a>
-<a href="#investments">Investments</a>
-<a href="#security">Security</a>
-<a href="#support">Support</a>
-</nav>
-
-<div class="nav-right">
-<a href="login.html" class="sign-in">Sign in</a>
-<a href="register.html" class="btn btn-dark">Get started <span class="arrow">↗</span></a>
-<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-</div>
-
-</div>
+ <div class="wrap navbar">
+  <a class="brand" href="index.html" aria-label="Crown Crest Financial home">
+   <svg viewBox="0 0 60 70" aria-hidden="true">
+    <path d="M5 8L30 2 55 8V36Q55 54 30 67Q5 54 5 36Z" fill="#102438" stroke="#c6a76a" stroke-width="2"/>
+    <path d="M15 22L23 29 30 16 37 29 45 22 41 39H19Z" fill="#c6a76a"/>
+    <path d="M20 45H40" stroke="#c6a76a" stroke-width="2"/>
+   </svg>
+   <div>
+    <div class="brand-name">CROWN CREST</div>
+    <span class="brand-sub">FINANCIAL</span>
+   </div>
+  </a>
+  <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav id="navigation" aria-label="Main navigation">
+   <a href="#perspectives">Perspectives</a>
+   <a href="#international">Currencies</a>
+   <a href="#planning">Planning</a>
+   <a href="#security">Security</a>
+   <a href="#support">Support</a>
+  </nav>
+ </div>
 </header>
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero">
-<div class="container hero-grid">
-
-<div class="hero-copy reveal">
-
-<div class="eyebrow">
-<span class="gold-line"></span>
-A more considered financial experience
-</div>
-
-<h1>Clarity for your money. <span>Confidence for tomorrow.</span></h1>
-
-<p class="hero-description">
-Discover a thoughtfully designed digital financial platform
-bringing account management, international currency options,
-savings tools and investment insights into one connected experience.
-</p>
-
-<div class="hero-actions">
-<a href="register.html" class="btn btn-dark">Explore the platform <span class="arrow">↗</span></a>
-<a href="#banking" class="btn btn-light">Discover our services</a>
-</div>
-
-<div class="hero-footnote">
-<span class="status-dot"></span>
-A digital platform concept currently in development.
-</div>
-
-</div>
-
-<div class="visual-stage reveal">
-
-<div class="visual-orbit"></div>
-
-<div class="floating-tag tag-one">
-<div class="tag-label">ACCOUNT OPTIONS</div>
-<div class="tag-value">USD · EUR · GBP</div>
-</div>
-
-<div class="floating-tag tag-two">
-<div class="tag-label">PLATFORM EXPERIENCE</div>
-<div class="tag-value">One connected space</div>
-</div>
-
-<div class="bank-window">
-
-<div class="window-top">
-<div class="window-brand">CROWN CREST</div>
-<div class="preview-badge">DEMO PREVIEW</div>
-</div>
-
-<div class="account-label">TOTAL ACCOUNT BALANCE</div>
-<div class="account-balance">$24,850.00</div>
-
-<div class="account-meta">
-<span>Example USD account</span>
-<span>•••• 4821</span>
-</div>
-
-<div class="account-card">
-<div class="card-label">CROWN CREST · ACCOUNT PREVIEW</div>
-<div class="card-value">$24,850.00</div>
-<div class="card-bottom">
-<span>PRIMARY ACCOUNT</span>
-<span>USD</span>
-</div>
-</div>
-
-<div class="quick-actions">
-<div class="quick-action"><div class="quick-icon">↗</div><span>Transfer</span></div>
-<div class="quick-action"><div class="quick-icon">＋</div><span>Deposit</span></div>
-<div class="quick-action"><div class="quick-icon">▤</div><span>Statements</span></div>
-<div class="quick-action"><div class="quick-icon">▣</div><span>Cards</span></div>
-</div>
-
-<div class="window-bottom">
-
-<div class="window-panel">
-<div class="panel-title">RECENT ACTIVITY</div>
-<div class="transaction"><span>Payment</span><strong class="negative">−$85.00</strong></div>
-<div class="transaction"><span>Transfer</span><strong class="positive">+$420.00</strong></div>
-<div class="transaction"><span>Shopping</span><strong class="negative">−$32.00</strong></div>
-</div>
-
-<div class="window-panel">
-<div class="panel-title">ACCOUNT ACTIVITY</div>
-<svg class="mini-chart" viewBox="0 0 160 70" preserveAspectRatio="none">
-<path d="M0 55 C20 45 25 55 42 35 S65 42 80 27 S105 35 125 13 S145 18 160 5" fill="none" stroke="#527966" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M0 55 C20 45 25 55 42 35 S65 42 80 27 S105 35 125 13 S145 18 160 5 L160 70 L0 70Z" fill="#527966" opacity=".09"/>
-</svg>
-<div class="chart-caption"><span>Overview</span><span>Example data</span></div>
-</div>
-
-</div>
-
-</div>
-</div>
-</div>
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <div class="eyebrow">Crown Crest Financial</div>
+   <h1>A clearer vision for your financial future.</h1>
+   <p>Explore thoughtful financial planning, international currency information and practical perspectives for everyday financial decisions.</p>
+   <div class="hero-actions">
+    <a class="btn" href="#planning">Explore planning tools</a>
+    <a class="btn btn-light" href="#perspectives">Discover more</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <svg viewBox="0 0 340 260" fill="none" aria-hidden="true">
+    <circle cx="170" cy="130" r="118" stroke="#c6a76a" opacity=".35"/>
+    <circle cx="170" cy="130" r="94" stroke="#c6a76a" opacity=".5"/>
+    <path d="M55 205H285M75 195V115M115 195V95M155 195V75M195 195V75M235 195V95M275 195V115" stroke="#c6a76a" stroke-width="3"/>
+    <path d="M50 105L170 35 290 105Z" stroke="#c6a76a" stroke-width="3"/>
+    <path d="M90 215H250M110 225H230" stroke="#c6a76a"/>
+   </svg>
+   <div>
+    <div class="eyebrow" style="color:#c6a76a">Clarity. Perspective. Purpose.</div>
+    <h2>Plan with intention.</h2>
+    <p>Build your understanding, one financial decision at a time.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- PLATFORM CAPABILITIES -->
-
-<section class="trust-strip">
-<div class="container trust-grid">
-
-<div class="trust-item">
-<div class="trust-icon">◈</div>
-<div><strong>Account management</strong><small>Organised financial overview</small></div>
+<div class="notice">
+ <div class="wrap">
+ Crown Crest Financial provides financial information and planning tools. Banking, deposit, payment and investment execution services are not currently offered.
+ </div>
 </div>
 
-<div class="trust-item">
-<div class="trust-icon">◎</div>
-<div><strong>International options</strong><small>Three primary currencies</small></div>
-</div>
-
-<div class="trust-item">
-<div class="trust-icon">↗</div>
-<div><strong>Investment tools</strong><small>Market and portfolio views</small></div>
-</div>
-
-<div class="trust-item">
-<div class="trust-icon">⌑</div>
-<div><strong>Digital experience</strong><small>Designed around clarity</small></div>
-</div>
-
-</div>
+<section class="section" id="perspectives">
+ <div class="wrap">
+  <div class="intro">
+   <div class="eyebrow">Financial perspectives</div>
+   <h2>Make informed decisions.</h2>
+   <p>Understand the essentials of personal finance and develop a more organised approach to your financial goals.</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16"/><path d="M7 9H17M7 13H17M7 17H12"/></svg>
+    <h3>Personal finance</h3>
+    <p>Review your income, understand your expenses and establish practical financial priorities.</p>
+    <a href="#planning">Explore financial planning →</a>
+   </article>
+   <article class="card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/></svg>
+    <h3>International currencies</h3>
+    <p>Learn about major international currencies and considerations when comparing exchange rates.</p>
+    <a href="#international">Explore currencies →</a>
+   </article>
+   <article class="card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3V21H21M6 16L11 10 15 13 21 5"/></svg>
+    <h3>Investment education</h3>
+    <p>Understand diversification, investment risk, time horizons and the importance of independent research.</p>
+    <a href="#investments">Learn about investing →</a>
+   </article>
+  </div>
+ </div>
 </section>
 
-<!-- BANKING -->
-
-<section class="section banking-section" id="banking">
-<div class="container">
-
-<div class="section-heading reveal">
-<div class="eyebrow"><span class="gold-line"></span>Banking and account services</div>
-<h2>Everything organised around the way you manage money.</h2>
-<p>
-A planned collection of financial tools designed to make account
-information, everyday activity and financial planning easier to understand.
-</p>
-</div>
-
-<div class="banking-grid">
-
-<article class="banking-card reveal">
-<div class="card-icon">▤</div>
-<h3>Personal accounts</h3>
-<p>Explore an organised account experience with account details, balances, transaction history and statements.</p>
-<a class="card-link" href="register.html">Explore accounts ↗</a>
-</article>
-
-<article class="banking-card reveal">
-<div class="card-icon">⇄</div>
-<h3>Transfers and payments</h3>
-<p>A planned transfer experience with beneficiary management, payment reviews and transaction records.</p>
-<a class="card-link" href="#international">Discover transfers ↗</a>
-</article>
-
-<article class="banking-card reveal">
-<div class="card-icon">▣</div>
-<h3>Card management</h3>
-<p>Explore the planned card-management interface, including card details, controls and spending activity.</p>
-<a class="card-link" href="#security">Discover card tools ↗</a>
-</article>
-
-<article class="banking-card reveal">
-<div class="card-icon">⌂</div>
-<h3>Savings and goals</h3>
-<p>Organise financial goals and follow your savings progress through a dedicated planning experience.</p>
-<a class="card-link" href="#savings">Explore savings ↗</a>
-</article>
-
-<article class="banking-card reveal">
-<div class="card-icon">▥</div>
-<h3>Statements and history</h3>
-<p>Review financial activity, organise transactions and access statement and receipt features.</p>
-<a class="card-link" href="#banking">Explore account tools ↗</a>
-</article>
-
-<article class="banking-card reveal">
-<div class="card-icon">◈</div>
-<h3>Investment centre</h3>
-<p>Explore market information, watchlists, portfolio summaries and investment activity in one place.</p>
-<a class="card-link" href="#investments">Explore investments ↗</a>
-</article>
-
-</div>
-</div>
+<section class="section dark" id="international">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">International perspective</div>
+   <h2>Understanding a world of currencies.</h2>
+   <p>Explore three widely used international currencies. Exchange rates fluctuate, and conversion costs vary between financial providers.</p>
+   <p>Always review the applicable exchange rate and fees before making an international payment through an authorised provider.</p>
+  </div>
+  <div class="currency-list">
+   <div class="currency-row">
+    <div class="symbol">$</div>
+    <div><strong>US Dollar</strong><small>United States</small></div>
+    <span class="currency-code">USD</span>
+   </div>
+   <div class="currency-row">
+    <div class="symbol">€</div>
+    <div><strong>Euro</strong><small>Euro area</small></div>
+    <span class="currency-code">EUR</span>
+   </div>
+   <div class="currency-row">
+    <div class="symbol">£</div>
+    <div><strong>Pound Sterling</strong><small>United Kingdom</small></div>
+    <span class="currency-code">GBP</span>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- INTERNATIONAL -->
-
-<section class="section international" id="international">
-<div class="container international-grid">
-
-<div class="international-copy reveal">
-<div class="eyebrow"><span class="gold-line"></span>International account options</div>
-
-<h2>A world of financial possibilities begins with clarity.</h2>
-
-<p>
-The planned Crown Crest account structure supports three primary
-currency options. Customers will select one primary currency for
-their account during registration.
-</p>
-
-<br>
-
-<p>
-Currency conversion will not happen automatically. Any future
-conversion service must clearly display its exchange rate and
-applicable fees before confirmation.
-</p>
-
-<br>
-
-<a href="register.html" class="btn btn-gold">Explore account options ↗</a>
-</div>
-
-<div class="currency-box reveal">
-
-<div class="currency-heading">AVAILABLE PRIMARY ACCOUNT CURRENCIES</div>
-
-<div class="currency-row">
-<div class="currency-left">
-<div class="currency-symbol">$</div>
-<div><strong>US Dollar</strong><small>United States Dollar</small></div>
-</div>
-<div class="currency-code">USD</div>
-</div>
-
-<div class="currency-row">
-<div class="currency-left">
-<div class="currency-symbol">€</div>
-<div><strong>Euro</strong><small>Euro currency</small></div>
-</div>
-<div class="currency-code">EUR</div>
-</div>
-
-<div class="currency-row">
-<div class="currency-left">
-<div class="currency-symbol">£</div>
-<div><strong>Pound Sterling</strong><small>British Pound</small></div>
-</div>
-<div class="currency-code">GBP</div>
-</div>
-
-</div>
-
-</div>
+<section class="section" id="planning">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">Savings and planning</div>
+   <h2>Give your goals a clearer direction.</h2>
+   <p>Use this savings calculator to estimate how regular contributions could help you reach a personal financial goal.</p>
+   <p>Your calculations stay in your browser and do not initiate any financial transaction.</p>
+  </div>
+  <div class="calculator">
+   <h3>Savings calculator</h3>
+   <label for="currency">Currency</label>
+   <select id="currency">
+    <option value="USD">USD — US Dollar</option>
+    <option value="EUR">EUR — Euro</option>
+    <option value="GBP">GBP — Pound Sterling</option>
+   </select>
+   <label for="initial">Starting savings</label>
+   <input id="initial" type="number" min="0" max="1000000000" value="1000">
+   <label for="monthly">Monthly contribution</label>
+   <input id="monthly" type="number" min="0" max="1000000000" value="250">
+   <label for="months">Number of months</label>
+   <input id="months" type="number" min="1" max="600" value="12">
+   <div class="result" aria-live="polite">
+    <small>Projected total contributions</small>
+    <strong id="total">$4,000.00</strong>
+    <small>Excludes interest, investment returns and fees.</small>
+   </div>
+  </div>
+ </div>
 </section>
 
-<!-- DIGITAL EXPERIENCE -->
-
-<section class="section experience">
-<div class="container experience-grid">
-
-<div class="experience-copy reveal">
-
-<div class="eyebrow"><span class="gold-line"></span>Digital banking experience</div>
-
-<h2>Your financial world, thoughtfully organised.</h2>
-
-<p>
-The planned customer dashboard will bring important account
-information and everyday financial tools together in one
-easy-to-navigate environment.
-</p>
-
-<div class="feature-list">
-
-<div class="feature">
-<div class="feature-check">✓</div>
-<div><strong>Personal account overview</strong><small>View your account information and available balance.</small></div>
-</div>
-
-<div class="feature">
-<div class="feature-check">✓</div>
-<div><strong>Transaction management</strong><small>Review account activity and access transaction records.</small></div>
-</div>
-
-<div class="feature">
-<div class="feature-check">✓</div>
-<div><strong>Financial insights</strong><small>Understand spending patterns and account activity.</small></div>
-</div>
-
-<div class="feature">
-<div class="feature-check">✓</div>
-<div><strong>Personal account controls</strong><small>Manage planned account settings and security preferences.</small></div>
-</div>
-
-</div>
-
-</div>
-
-<div class="phone-stage reveal">
-
-<div class="phone">
-<div class="phone-screen">
-
-<div class="phone-notch"></div>
-<div class="phone-brand">CROWN CREST</div>
-
-<div class="phone-welcome">Good morning, Alex</div>
-<div class="phone-balance">$12,480.00</div>
-
-<div class="phone-account">
-<small>EXAMPLE ACCOUNT</small>
-<strong>$12,480.00</strong>
-<small>USD · •••• 4821</small>
-</div>
-
-<div class="phone-buttons">
-<div class="phone-button">Transfer</div>
-<div class="phone-button">Deposit</div>
-<div class="phone-button">Cards</div>
-</div>
-
-<div class="phone-activity">
-<strong>Recent activity</strong>
-<div class="phone-line"><span>Online payment</span><b>−$45</b></div>
-<div class="phone-line"><span>Transfer received</span><b class="positive">+$250</b></div>
-<div class="phone-line"><span>Shopping</span><b>−$30</b></div>
-</div>
-
-</div>
-</div>
-
-</div>
-
-</div>
+<section class="section" id="investments" style="background:#f5f3ee">
+ <div class="wrap">
+  <div class="intro">
+   <div class="eyebrow">Investment education</div>
+   <h2>Think beyond the immediate.</h2>
+   <p>Investment decisions require an understanding of risk, personal circumstances and long-term objectives.</p>
+  </div>
+  <div class="cards">
+   <article class="card" style="background:white">
+    <h3>Diversification</h3>
+    <p>Spreading investments across different assets can reduce concentration risk, although losses remain possible.</p>
+   </article>
+   <article class="card" style="background:white">
+    <h3>Time horizon</h3>
+    <p>Consider when you may need your money and how market fluctuations could affect your plans.</p>
+   </article>
+   <article class="card" style="background:white">
+    <h3>Understanding risk</h3>
+    <p>Investment values can rise or fall. Past performance does not guarantee future results.</p>
+   </article>
+  </div>
+ </div>
 </section>
-
-<!-- INVESTMENTS -->
-
-<section class="section" id="investments">
-<div class="container investment-grid">
-
-<div class="investment-copy reveal">
-
-<div class="eyebrow"><span class="gold-line"></span>Investment centre</div>
-
-<h2>Make room for a broader financial perspective.</h2>
-
-<p>
-The planned investment centre will bring market information,
-portfolio views, watchlists and investment activity together
-through a dedicated interface.
-</p>
-
-<br>
-
-<p>
-Customers will be able to review illustrative portfolio
-performance and investment history in the prototype.
-Actual trading and execution require authorised providers
-and the necessary regulatory arrangements.
-</p>
-
-<br>
-
-<a href="register.html" class="btn btn-dark">Explore the platform ↗</a>
-
-</div>
-
-<div class="market-card reveal">
-
-<div class="market-top">
-<strong>Market watch</strong>
-<span class="simulated">SIMULATED DATA</span>
-</div>
-
-<div class="market-row">
-<div class="market-name"><strong>Apple</strong><small>AAPL · Technology</small></div>
-<div class="market-price">$189.40</div>
-<div class="market-change">+1.24%</div>
-</div>
-
-<div class="market-row">
-<div class="market-name"><strong>Microsoft</strong><small>MSFT · Technology</small></div>
-<div class="market-price">$415.20</div>
-<div class="market-change">+0.86%</div>
-</div>
-
-<div class="market-row">
-<div class="market-name"><strong>Amazon</strong><small>AMZN · Consumer</small></div>
-<div class="market-price">$178.75</div>
-<div class="market-change">+1.52%</div>
-</div>
-
-<div class="market-row">
-<div class="market-name"><strong>NVIDIA</strong><small>NVDA · Technology</small></div>
-<div class="market-price">$875.30</div>
-<div class="market-change">+2.18%</div>
-</div>
-
-<div class="market-note">
-Illustrative interface figures only. These are not live market
-prices, executable quotes or investment recommendations.
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- SAVINGS -->
-
-<section class="section savings" id="savings">
-<div class="container savings-grid">
-
-<div class="savings-art reveal">
-<small>CROWN CREST · FINANCIAL PLANNING</small>
-<h3>Give your financial goals a clearer direction.</h3>
-<span>A planned savings and goal-management experience.</span>
-</div>
-
-<div class="savings-copy reveal">
-
-<div class="eyebrow"><span class="gold-line"></span>Savings and planning</div>
-
-<h2>Small steps can shape a bigger financial picture.</h2>
-
-<p>
-The planned savings area will give customers a dedicated place
-to organise savings goals, follow progress and understand
-their financial plans.
-</p>
-
-<br>
-
-<p>
-The experience will be designed to make financial planning
-clear, practical and easy to navigate.
-</p>
-
-</div>
-
-</div>
-</section>
-
-<!-- SECURITY -->
 
 <section class="section" id="security">
-<div class="container security-grid">
-
-<div class="security-copy reveal">
-
-<div class="eyebrow"><span class="gold-line"></span>Security and account protection</div>
-
-<h2>Careful design begins with responsible security.</h2>
-
-<p>
-Security is a foundational part of the Crown Crest development
-plan. The platform is being designed around protected
-authentication, controlled permissions and transparent
-account activity.
-</p>
-
-<br>
-
-<p>
-These safeguards must be implemented and tested before any
-real financial activity can be supported.
-</p>
-
-</div>
-
-<div class="security-panel reveal">
-
-<div class="security-row">
-<div class="security-icon">⌑</div>
-<div><strong>Protected authentication</strong><p>Planned secure sign-in and account recovery processes.</p></div>
-</div>
-
-<div class="security-row">
-<div class="security-icon">◇</div>
-<div><strong>Transaction confirmation</strong><p>Additional confirmation for supported sensitive actions.</p></div>
-</div>
-
-<div class="security-row">
-<div class="security-icon">◎</div>
-<div><strong>Account activity records</strong><p>Designed for clear transaction and account history.</p></div>
-</div>
-
-<div class="security-row">
-<div class="security-icon">▣</div>
-<div><strong>Controlled administration</strong><p>Planned role-based access and administrative audit records.</p></div>
-</div>
-
-</div>
-
-</div>
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">Security awareness</div>
+   <h2>Protect what matters.</h2>
+   <p>Good financial habits include protecting your personal information and independently verifying financial providers.</p>
+  </div>
+  <ul class="security-list">
+   <li><strong>Protect your credentials</strong>Never share passwords or one-time security codes.</li>
+   <li><strong>Verify financial providers</strong>Check regulatory registers before sending funds.</li>
+   <li><strong>Recognise suspicious requests</strong>Be cautious of unexpected payment demands or guaranteed returns.</li>
+   <li><strong>Use secure connections</strong>Check website addresses and enable multifactor authentication where available.</li>
+  </ul>
+ </div>
 </section>
 
-<!-- SUPPORT -->
-
-<section class="section support" id="support">
-<div class="container support-grid">
-
-<div class="support-copy reveal">
-
-<div class="eyebrow"><span class="gold-line"></span>Customer assistance</div>
-
-<h2>Clear information. A more helpful experience.</h2>
-
-<p>
-A dedicated support experience is part of the Crown Crest
-platform plan. Customers will have access to account
-information, helpful guidance and support-request tools.
-</p>
-
-</div>
-
-<div class="support-box reveal">
-<h3>Help when you need it.</h3>
-<p>
-The planned support centre will include frequently asked
-questions, account guidance, support requests and a
-structured way to follow customer enquiries.
-</p>
-<a href="#faq" class="support-link">Visit frequently asked questions ↗</a>
-</div>
-
-</div>
+<section class="section dark" id="support">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">Help and information</div>
+   <h2>Find the answers you need.</h2>
+   <p>Explore our frequently asked questions or use the website chat for general enquiries.</p>
+  </div>
+  <div>
+   <a class="btn" style="background:#c6a76a;color:#102438;border-color:#c6a76a" href="#faq">Visit the help centre</a>
+  </div>
+ </div>
 </section>
 
-<!-- FAQ -->
-
-<section class="section faq" id="faq">
-<div class="container faq-wrap">
-
-<div class="section-heading center-heading">
-<div class="eyebrow">Frequently asked questions</div>
-<h2>Some things worth knowing.</h2>
-<p>Learn more about the Crown Crest Financial platform concept and its planned features.</p>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">What is Crown Crest Financial?<span>+</span></button>
-<div class="faq-answer">
-Crown Crest Financial is a digital financial platform prototype
-under development. It is designed to demonstrate account
-management, international currency options, savings tools
-and investment interfaces.
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">Which currencies are planned?<span>+</span></button>
-<div class="faq-answer">
-The planned primary account currencies are USD, EUR and GBP.
-Each account will have one selected primary currency.
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">Can I deposit or withdraw real money?<span>+</span></button>
-<div class="faq-answer">
-Not at the prototype stage. Deposit and withdrawal interfaces
-will be developed for demonstration. Real financial services
-require appropriate authorisation, regulated partners
-and secure financial infrastructure.
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">Does the investment centre use live prices?<span>+</span></button>
-<div class="faq-answer">
-No. The current figures are illustrative examples.
-Live market information requires integration with
-an appropriate market-data provider.
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">Will the platform support different languages?<span>+</span></button>
-<div class="faq-answer">
-The development plan includes 30 languages across the
-public website and customer dashboard. Full translations
-will be implemented as part of the multilingual system.
-</div>
-</div>
-
-<div class="faq-item">
-<button class="faq-question">Is Crown Crest currently a licensed bank?<span>+</span></button>
-<div class="faq-answer">
-Crown Crest Financial is currently a software prototype.
-It is not represented as a licensed bank or authorised
-financial institution.
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- FINAL CTA -->
-
-<section class="final-cta">
-<div class="container reveal">
-
-<div class="eyebrow">CROWN CREST FINANCIAL</div>
-
-<h2>A more thoughtful approach to the digital financial experience.</h2>
-
-<p>
-Explore the platform concept and follow the development
-of a connected financial management experience.
-</p>
-
-<a href="#banking" class="btn btn-dark">Discover the platform ↗</a>
-
-</div>
+<section class="section" id="faq">
+ <div class="wrap faq">
+  <div class="eyebrow">Help centre</div>
+  <h2>Frequently asked questions.</h2>
+  <details>
+   <summary>What does Crown Crest Financial offer?</summary>
+   <p>Financial education, currency information and personal financial planning tools.</p>
+  </details>
+  <details>
+   <summary>Can I open a bank account or deposit money?</summary>
+   <p>Bank accounts, deposits, withdrawals and payment services are not currently available through Crown Crest Financial.</p>
+  </details>
+  <details>
+   <summary>Which currencies does the calculator support?</summary>
+   <p>US dollars, euros and pounds sterling. The currency selector changes the display currency, not the exchange rate.</p>
+  </details>
+  <details>
+   <summary>Does the savings calculator guarantee returns?</summary>
+   <p>No. It calculates contributions only and does not include interest or investment performance.</p>
+  </details>
+  <details>
+   <summary>How can I ask a question?</summary>
+   <p>Use the website chat for general enquiries. Never share passwords, payment credentials or sensitive financial information through chat.</p>
+  </details>
+ </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-<div class="container">
-
-<div class="legal-notice">
-<strong>Important platform notice:</strong>
-Crown Crest Financial is currently a software prototype.
-It is not represented as a licensed bank or authorised
-financial institution. No real deposits, withdrawals,
-transfers, card payments or investment transactions
-are offered through this demonstration website.
-All sample balances and market figures are illustrative.
-</div>
-
-<div class="footer-grid">
-
-<div class="footer-about">
-<a href="#" class="brand">
-<div class="brand-symbol">C</div>
-<div>
-<div class="brand-name">CROWN CREST</div>
-<span class="brand-sub">FINANCIAL</span>
-</div>
-</a>
-
-<p>
-A considered digital financial platform concept,
-designed around clarity, organisation and a more
-thoughtful financial experience.
-</p>
-</div>
-
-<div class="footer-column">
-<strong>Banking</strong>
-<a href="#banking">Personal accounts</a>
-<a href="#international">International options</a>
-<a href="#savings">Savings and planning</a>
-<a href="#banking">Account management</a>
-</div>
-
-<div class="footer-column">
-<strong>Explore</strong>
-<a href="#investments">Investment centre</a>
-<a href="#security">Security</a>
-<a href="#support">Customer support</a>
-<a href="#faq">Frequently asked questions</a>
-</div>
-
-<div class="footer-column">
-<strong>Account</strong>
-<a href="login.html">Sign in</a>
-<a href="register.html">Registration preview</a>
-<a href="#security">Account protection</a>
-<a href="#faq">Platform information</a>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<span>© <span id="year"></span> Crown Crest Financial. All rights reserved.</span>
-<span>Digital financial platform prototype.</span>
-</div>
-
-</div>
+ <div class="wrap">
+  <div class="footer-grid">
+   <div>
+    <div class="brand-name" style="color:#c6a76a">CROWN CREST</div>
+    <span class="brand-sub" style="color:white">FINANCIAL</span>
+    <p style="margin-top:20px;max-width:340px">Financial understanding, thoughtful planning and a clearer perspective.</p>
+   </div>
+   <div class="footer-links">
+    <strong>Explore</strong>
+    <a href="#perspectives">Financial perspectives</a>
+    <a href="#international">Currencies</a>
+    <a href="#planning">Savings calculator</a>
+    <a href="#investments">Investment education</a>
+   </div>
+   <div class="footer-links">
+    <strong>Information</strong>
+    <a href="#security">Security awareness</a>
+    <a href="#support">Help and support</a>
+    <a href="#faq">Frequently asked questions</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <p>Financial information is provided for educational purposes. Crown Crest Financial does not currently offer regulated banking or investment execution services.</p>
+   © <span id="year"></span> Crown Crest Financial.
+  </div>
+ </div>
 </footer>
 
 <script>
+const menuButton = document.getElementById('menuButton');
+const navigation = document.getElementById('navigation');
 
-/* MOBILE NAVIGATION */
-
-const menuToggle=document.getElementById("menuToggle");
-const navLinks=document.getElementById("navLinks");
-
-menuToggle.addEventListener("click",()=>{
-const open=navLinks.classList.toggle("show");
-menuToggle.setAttribute("aria-expanded",String(open));
-menuToggle.textContent=open?"×":"☰";
+menuButton.addEventListener('click', () => {
+ const open = navigation.classList.toggle('open');
+ menuButton.setAttribute('aria-expanded', String(open));
+ menuButton.textContent = open ? 'Close' : 'Menu';
 });
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
-link.addEventListener("click",()=>{
-navLinks.classList.remove("show");
-menuToggle.setAttribute("aria-expanded","false");
-menuToggle.textContent="☰";
-});
-});
-
-/* FAQ ACCORDION */
-
-document.querySelectorAll(".faq-question").forEach(button=>{
-button.addEventListener("click",()=>{
-const item=button.parentElement;
-const wasOpen=item.classList.contains("open");
-
-document.querySelectorAll(".faq-item").forEach(faq=>{
-faq.classList.remove("open");
-faq.querySelector(".faq-question span").textContent="+";
+navigation.querySelectorAll('a').forEach(link => {
+ link.addEventListener('click', () => {
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.textContent = 'Menu';
+ });
 });
 
-if(!wasOpen){
-item.classList.add("open");
-button.querySelector("span").textContent="−";
+function calculateSavings(){
+ const currency = document.getElementById('currency').value;
+ const initial = Math.min(1000000000, Math.max(0, Number(document.getElementById('initial').value) || 0));
+ const monthly = Math.min(1000000000, Math.max(0, Number(document.getElementById('monthly').value) || 0));
+ const months = Math.min(600, Math.max(1, Math.floor(Number(document.getElementById('months').value) || 1)));
+
+ document.getElementById('total').textContent =
+ new Intl.NumberFormat('en-US', {
+  style:'currency',
+  currency:currency
+ }).format(initial + monthly * months);
 }
-});
-});
 
-/* CURRENT YEAR */
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-/* SCROLL REVEAL */
-
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
-});
-},{threshold:.12});
-
-document.querySelectorAll(".reveal").forEach(element=>{
-observer.observe(element);
+['currency','initial','monthly','months'].forEach(id => {
+ document.getElementById(id).addEventListener('input', calculateSavings);
 });
 
+calculateSavings();
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+
 <script type="module">
-  import { createClient } from
-    'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  const SUPABASE_URL =
-    'https://fltosshzfgndwgtpgrbt.supabase.co';
+window.crownCrestSupabase = createClient(
+ 'https://fltosshzfgndwgtpgrbt.supabase.co',
+ 'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr'
+);
+</script>
 
-  const SUPABASE_ANON_KEY =
-    'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr';
-
-  window.crownCrestSupabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
-
-  console.log('Crown Crest database client initialized.');
-</script> <!-- Smartsupp Live Chat script -->
-<script type="text/javascript">
+<script>
 var _smartsupp = _smartsupp || {};
 _smartsupp.key = 'ddfa33105d5fd8db03a278ad9ff8411378130227';
-window.smartsupp||(function(d) {
-	var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-	s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-	c.type='text/javascript';c.charset='utf-8';c.async=true;
-	c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+window.smartsupp || (function(d) {
+ var s,c,o=smartsupp=function(){o._.push(arguments)};
+ o._=[];
+ s=d.getElementsByTagName('script')[0];
+ c=d.createElement('script');
+ c.type='text/javascript';
+ c.charset='utf-8';
+ c.async=true;
+ c.src='https://www.smartsuppchat.com/loader.js?';
+ s.parentNode.insertBefore(c,s);
 })(document);
 </script>
+
 </body>
 </html>
