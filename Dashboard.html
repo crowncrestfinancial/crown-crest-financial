@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102438">
+<title>Overview | Crown Crest Financial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+  --navy:#102438;
+  --green:#153e35;
+  --gold:#c6a76a;
+  --muted:#75808b;
+  --border:#e5e9eb;
+  --background:#f5f6f8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--background);
+  color:var(--navy);
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:14px;
+}
+button,a {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+header {
+  height:76px;
+  background:white;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand i,.brand svg {color:var(--gold)}
+.brand strong {
+  font-family:Georgia,serif;
+  font-size:19px;
+  letter-spacing:1px;
+}
+.brand small {
+  display:block;
+  font-size:9px;
+  letter-spacing:4px;
+  text-align:center;
+  margin-top:3px;
+}
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.icon-button {
+  border:0;
+  background:transparent;
+  color:inherit;
+  display:grid;
+  place-items:center;
+  padding:8px;
+}
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#e5eee9;
+  color:var(--green);
+  border:0;
+  font-weight:700;
+}
+.layout {
+  max-width:1450px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:220px 1fr;
+}
+aside {
+  padding:28px 16px;
+  border-right:1px solid var(--border);
+  background:white;
+  min-height:calc(100vh - 76px);
+}
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:15px;
+  border-radius:7px;
+  margin-bottom:5px;
+  color:#54616d;
+}
+.nav-item.active {
+  background:#eaf1ed;
+  color:var(--green);
+  font-weight:700;
+}
+.nav-item svg {width:19px}
+main {
+  padding:30px;
+  max-width:1100px;
+  width:100%;
+  margin:auto;
+}
+.notice {
+  font-size:11px;
+  color:#52616c;
+  background:#e9edf0;
+  border-radius:5px;
+  padding:9px 12px;
+  margin-bottom:24px;
+}
+.date {
+  font-size:12px;
+  color:var(--muted);
+}
+h1 {
+  font-size:29px;
+  letter-spacing:-1px;
+  margin:8px 0;
+}
+.subtitle {
+  color:var(--muted);
+  margin:0 0 25px;
+}
+.balance {
+  background:var(--green);
+  color:white;
+  border-radius:12px;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+}
+.balance::after {
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  right:-100px;
+  top:-100px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  box-shadow:
+    0 0 0 25px #ffffff06,
+    0 0 0 50px #ffffff06;
+  pointer-events:none;
+}
+.balance-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#c7dbd2;
+  font-size:12px;
+  position:relative;
+  z-index:1;
+}
+.amount {
+  font-size:34px;
+  font-weight:600;
+  letter-spacing:-1px;
+  margin:16px 0;
+}
+.account-details {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #ffffff26;
+  padding-top:17px;
+  color:#d0e0d8;
+  font-size:12px;
+}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-top:22px;
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+h2 {font-size:17px;margin:0}
+.section-heading button {
+  background:none;
+  border:0;
+  color:var(--green);
+  font-size:12px;
+  font-weight:600;
+}
+.actions {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.action {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left;
+  min-height:75px;
+  padding:15px;
+  background:#f8faf9;
+  border:1px solid #e1e9e4;
+  border-radius:8px;
+  color:var(--navy);
+  font-weight:500;
+  transition:background .2s;
+}
+.action:hover {background:#eaf1ed}
+.action svg {
+  width:23px;
+  color:var(--green);
+  flex-shrink:0;
+}
+.transaction {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.transaction:last-child {border:0}
+.transaction-icon {
+  background:#edf2ef;
+  color:var(--green);
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.transaction-icon svg {width:19px}
+.transaction-details {flex:1}
+.transaction-details strong {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+}
+.transaction-details small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+.transaction-amount {
+  font-size:13px;
+  font-weight:700;
+}
+.credit {color:#23734b}
+.support {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.support div {flex:1}
+.support p {
+  color:var(--muted);
+  font-size:12px;
+  margin:6px 0 0;
+}
+.mobile-nav {display:none}
+footer {
+  text-align:center;
+  padding:25px 0;
+  color:var(--muted);
+  font-size:11px;
+}
+dialog {
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:25px;
+  width:min(400px,90vw);
+  color:var(--navy);
+}
+dialog::backdrop {background:#10243880}
+dialog p {line-height:1.7;color:#657080}
+.close {
+  width:100%;
+  padding:12px;
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:7px;
+}
+@media(max-width:760px) {
+  header {height:66px;padding:0 17px}
+  .brand strong {font-size:16px}
+  .brand small {font-size:8px}
+  .header-actions {gap:8px}
+  .layout {display:block}
+  aside {display:none}
+  main {padding:22px 16px 90px}
+  h1 {font-size:25px}
+  .balance {padding:22px}
+  .amount {font-size:31px}
+  .actions {grid-template-columns:repeat(2,1fr)}
+  .panel {padding:16px}
+  .action {min-height:72px;padding:12px;font-size:13px}
+  .mobile-nav {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:30;
+    background:white;
+    border-top:1px solid var(--border);
+    padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button {
+    border:0;
+    background:none;
+    color:var(--muted);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    font-size:10px;
+  }
+  .mobile-nav button.active {
+    color:var(--green);
+    font-weight:700;
+  }
+  .mobile-nav svg {width:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <i data-lucide="crown"></i>
+    <div>
+      <strong>CROWN CREST</strong>
+      <small>FINANCIAL</small>
+    </div>
+  </a>
+
+  <div class="header-actions">
+    <button class="icon-button"
+      aria-label="Notifications"
+      onclick="preview('Notifications')">
+      <i data-lucide="bell"></i>
+    </button>
+
+    <button class="avatar"
+      aria-label="Profile"
+      onclick="preview('Profile and settings')">
+      JM
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside>
+  <a class="nav-item active" href="dashboard.html">
+    <i data-lucide="house"></i> Overview
+  </a>
+  <a class="nav-item" href="#activity">
+    <i data-lucide="list"></i> Activity
+  </a>
+  <a class="nav-item" href="#services">
+    <i data-lucide="layout-grid"></i> Services
+  </a>
+  <a class="nav-item" href="#support">
+    <i data-lucide="headset"></i> Support
+  </a>
+</aside>
+
+<main>
+
+<div class="notice">
+  Demonstration environment — no real funds or financial transactions.
+</div>
+
+<div class="date" id="today"></div>
+
+<h1 id="greeting">Welcome, James.</h1>
+
+<p class="subtitle">
+  Here's your financial overview.
+</p>
+
+<section class="balance">
+  <div class="balance-top">
+    <span>DEMO ACCOUNT BALANCE</span>
+
+    <button class="icon-button"
+      id="visibility"
+      aria-label="Hide balance"
+      onclick="toggleBalance()">
+      <i data-lucide="eye"></i>
+    </button>
+  </div>
+
+  <div class="amount" id="balanceAmount">
+    $24,850.00
+  </div>
+
+  <div class="account-details">
+    <span>USD · Sample personal account</span>
+    <span>•••• 0001</span>
+  </div>
+</section>
+
+<section class="panel" id="services">
+
+  <div class="section-heading">
+    <h2>Quick actions</h2>
+  </div>
+
+  <div class="actions">
+
+    <button class="action" onclick="preview('Transfer preview')">
+      Send money
+      <i data-lucide="arrow-up-right"></i>
+    </button>
+
+    <button class="action" onclick="preview('Funding preview')">
+      Add funds
+      <i data-lucide="wallet"></i>
+    </button>
+
+    <button class="action" onclick="preview('Card management')">
+      Manage cards
+      <i data-lucide="credit-card"></i>
+    </button>
+
+    <button class="action" onclick="preview('Savings planner')">
+      Savings
+      <i data-lucide="piggy-bank"></i>
+    </button>
+
+    <button class="action" onclick="preview('Investment education')">
+      Investments
+      <i data-lucide="chart-no-axes-combined"></i>
+    </button>
+
+    <button class="action" onclick="preview('Activity records')">
+      Statements
+      <i data-lucide="file-text"></i>
+    </button>
+
+    <button class="action" onclick="preview('Security settings')">
+      Security
+      <i data-lucide="shield-check"></i>
+    </button>
+
+    <button class="action" onclick="preview('Account preferences')">
+      Settings
+      <i data-lucide="settings"></i>
+    </button>
+
+  </div>
+</section>
+
+<section class="panel" id="activity">
+
+  <div class="section-heading">
+    <h2>Recent activity</h2>
+    <span class="date">Sample records</span>
+  </div>
+
+  <div class="transaction">
+    <div class="transaction-icon">
+      <i data-lucide="arrow-down-left"></i>
+    </div>
+    <div class="transaction-details">
+      <strong>Example incoming transfer</strong>
+      <small>Illustrative credit</small>
+    </div>
+    <div class="transaction-amount credit">
+      +$1,250.00
+    </div>
+  </div>
+
+  <div class="transaction">
+    <div class="transaction-icon">
+      <i data-lucide="shopping-bag"></i>
+    </div>
+    <div class="transaction-details">
+      <strong>Example online purchase</strong>
+      <small>Illustrative card payment</small>
+    </div>
+    <div class="transaction-amount">
+      −$84.50
+    </div>
+  </div>
+
+  <div class="transaction">
+    <div class="transaction-icon">
+      <i data-lucide="repeat"></i>
+    </div>
+    <div class="transaction-details">
+      <strong>Example subscription</strong>
+      <small>Illustrative recurring payment</small>
+    </div>
+    <div class="transaction-amount">
+      −$15.49
+    </div>
+  </div>
+
+</section>
+
+<section class="panel support" id="support">
+  <i data-lucide="headset"></i>
+  <div>
+    <h2>How can we help?</h2>
+    <p>Explore support and account assistance.</p>
+  </div>
+  <button class="icon-button"
+    aria-label="Support"
+    onclick="preview('Help and support')">
+    <i data-lucide="chevron-right"></i>
+  </button>
+</section>
+
+<footer>
+  Crown Crest Financial<br>
+  Financial platform demonstration
+</footer>
+
+</main>
+</div>
+
+<nav class="mobile-nav" aria-label="Main navigation">
+  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i data-lucide="house"></i>Home
+  </button>
+  <button onclick="goTo('activity')">
+    <i data-lucide="list"></i>Activity
+  </button>
+  <button onclick="preview('Transfer preview')">
+    <i data-lucide="arrow-left-right"></i>Payments
+  </button>
+  <button onclick="goTo('services')">
+    <i data-lucide="layout-grid"></i>Services
+  </button>
+  <button onclick="goTo('support')">
+    <i data-lucide="headset"></i>Help
+  </button>
+</nav>
+
+<dialog id="previewDialog">
+  <h2 id="dialogTitle"></h2>
+  <p>
+    This feature is currently a design preview.
+    No financial operation will be performed.
+  </p>
+  <button class="close"
+    onclick="document.getElementById('previewDialog').close()">
+    Return to overview
+  </button>
+</dialog>
+
+<script>
+function updateGreeting() {
+  const now = new Date();
+  const hour = now.getHours();
+
+  const greeting =
+    hour < 12 ? 'Good morning' :
+    hour < 17 ? 'Good afternoon' :
+    'Good evening';
+
+  document.getElementById('greeting').textContent =
+    greeting + ', James.';
+
+  document.getElementById('today').textContent =
+    now.toLocaleDateString('en-US', {
+      weekday:'long',
+      day:'numeric',
+      month:'long',
+      year:'numeric'
+    });
+}
+
+let balanceVisible = true;
+
+function toggleBalance() {
+  balanceVisible = !balanceVisible;
+
+  document.getElementById('balanceAmount').textContent =
+    balanceVisible ? '$24,850.00' : '••••••••';
+
+  const button = document.getElementById('visibility');
+
+  button.setAttribute(
+    'aria-label',
+    balanceVisible ? 'Hide balance' : 'Show balance'
+  );
+
+  button.innerHTML = balanceVisible
+    ? '<i data-lucide="eye"></i>'
+    : '<i data-lucide="eye-off"></i>';
+
+  if(window.lucide) lucide.createIcons();
+}
+
+function preview(title) {
+  document.getElementById('dialogTitle').textContent = title;
+  document.getElementById('previewDialog').showModal();
+}
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+updateGreeting();
+setInterval(updateGreeting,60000);
+
+if(window.lucide) lucide.createIcons();
+</script>
+
+</body>
+</html>
