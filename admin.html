@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,205 +12,511 @@
 
 <style>
 :root {
-  --navy: #101a25;
-  --emerald: #174638;
-  --gold: #c6a76a;
-  --paper: #f5f6f4;
-  --ink: #172630;
-  --muted: #71808b;
-  --border: #dce3df;
+  --navy:#101a25;
+  --navy2:#182737;
+  --emerald:#174638;
+  --gold:#c6a76a;
+  --paper:#f5f6f4;
+  --ink:#172630;
+  --muted:#71808b;
+  --border:#dce3df;
 }
 
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
+[hidden] {display:none!important}
 
 body {
-  margin: 0;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--paper);
-  color: var(--ink);
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
 }
 
-.login-layout {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+h1,h2,h3,strong {
+  font-family:Manrope,sans-serif;
 }
 
-.brand-panel {
-  background: var(--navy);
-  color: white;
-  padding: 60px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.brand-name {
-  font-family: Manrope, sans-serif;
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-.brand-subtitle {
-  color: var(--gold);
-  letter-spacing: 6px;
-  font-size: 11px;
-}
-
-.brand-panel h1 {
-  font-family: Manrope, sans-serif;
-  font-size: clamp(34px, 4vw, 56px);
-  line-height: 1.12;
-  letter-spacing: -2px;
-}
-
-.brand-panel p {
-  color: #b8c6d0;
-  line-height: 1.8;
-  max-width: 450px;
-}
-
-.login-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 35px;
-}
-
-.login-form {
-  width: 100%;
-  max-width: 410px;
-}
-
-.eyebrow {
-  color: var(--emerald);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-h2 {
-  font-family: Manrope, sans-serif;
-  font-size: 32px;
-  letter-spacing: -1px;
-  margin-bottom: 10px;
-}
-
-label {
-  display: block;
-  margin: 24px 0 8px;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-  font: inherit;
-}
-
-input:focus {
-  outline: 2px solid var(--emerald);
-  outline-offset: 2px;
+button,input {
+  font:inherit;
 }
 
 button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 24px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--emerald);
-  color: white;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+  cursor:pointer;
+  border:0;
 }
 
 button:disabled {
-  opacity: .6;
-  cursor: wait;
+  opacity:.6;
+  cursor:wait;
+}
+
+.login-layout {
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.brand-panel {
+  background:var(--navy);
+  color:white;
+  padding:60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.brand-name {
+  font-family:Manrope,sans-serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.brand-subtitle {
+  color:var(--gold);
+  letter-spacing:6px;
+  font-size:11px;
+}
+
+.brand-panel h1 {
+  font-size:clamp(34px,4vw,56px);
+  line-height:1.12;
+  letter-spacing:-2px;
+}
+
+.brand-panel p {
+  color:#b8c6d0;
+  line-height:1.8;
+  max-width:450px;
+}
+
+.login-panel {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+}
+
+.login-form {
+  width:100%;
+  max-width:410px;
+}
+
+.eyebrow {
+  color:var(--emerald);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h2 {
+  font-size:32px;
+  letter-spacing:-1px;
+  margin-bottom:10px;
+}
+
+label {
+  display:block;
+  margin:24px 0 8px;
+  font-weight:600;
+  font-size:14px;
+}
+
+input {
+  width:100%;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+}
+
+input:focus {
+  outline:2px solid var(--emerald);
+  outline-offset:2px;
+}
+
+.primary-button {
+  width:100%;
+  padding:16px;
+  margin-top:24px;
+  border-radius:8px;
+  background:var(--emerald);
+  color:white;
+  font-weight:700;
 }
 
 .password-field {
-  position: relative;
+  position:relative;
 }
 
 .password-field input {
-  padding-right: 75px;
+  padding-right:75px;
 }
 
 .password-field button {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: auto;
-  margin: 0;
-  padding: 8px;
-  background: transparent;
-  color: var(--emerald);
-  font-size: 13px;
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  padding:8px;
+  background:transparent;
+  color:var(--emerald);
+  font-size:13px;
 }
 
 .muted {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
 }
 
 .security-note {
-  border-top: 1px solid var(--border);
-  margin-top: 30px;
-  padding-top: 20px;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.7;
+  border-top:1px solid var(--border);
+  margin-top:30px;
+  padding-top:20px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
 }
 
-#message {
-  font-size: 14px;
-  margin-top: 15px;
-  color: #a33636;
-  line-height: 1.6;
+#message,#logoutMessage {
+  font-size:14px;
+  color:#a33636;
+  line-height:1.6;
+  margin-top:15px;
 }
 
-#workspace {
-  padding: 30px;
-  max-width: 1200px;
-  margin: auto;
+/* ADMINISTRATION WORKSPACE */
+
+.admin-layout {
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  min-height:100vh;
 }
 
-#logoutButton {
-  max-width: 200px;
+.sidebar {
+  background:var(--navy);
+  color:white;
+  padding:28px 18px;
 }
 
-[hidden] {
-  display: none !important;
+.sidebar-brand {
+  padding:8px 10px 25px;
+  border-bottom:1px solid #ffffff18;
 }
 
-@media(max-width: 760px) {
+.sidebar-brand .brand-name {
+  font-size:20px;
+}
+
+.sidebar-brand .brand-subtitle {
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+.nav-heading {
+  color:#91a2b3;
+  font-size:10px;
+  letter-spacing:1.7px;
+  margin:28px 12px 12px;
+}
+
+.nav-button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 12px;
+  margin:3px 0;
+  text-align:left;
+  color:#cbd6df;
+  background:transparent;
+  border-radius:7px;
+  font-size:13px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background:#223747;
+  color:#e5c78e;
+}
+
+.nav-symbol {
+  width:22px;
+  font-size:17px;
+  text-align:center;
+}
+
+.admin-main {
+  min-width:0;
+}
+
+.topbar {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:18px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.topbar-title {
+  font-size:14px;
+  font-weight:700;
+}
+
+.topbar p {
+  margin:5px 0 0;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.topbar-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logout-button {
+  padding:11px 16px;
+  border-radius:7px;
+  background:var(--emerald);
+  color:white;
+  font-size:12px;
+  font-weight:600;
+}
+
+.menu-button {
+  display:none;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+  color:var(--navy);
+}
+
+.content {
+  padding:32px;
+  max-width:1600px;
+  margin:auto;
+}
+
+.page-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.page-heading h2 {
+  margin:10px 0;
+}
+
+.date-label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.notice {
+  margin:24px 0;
+  padding:14px 17px;
+  background:#eeeae0;
+  border:1px solid #ded4bd;
+  border-radius:8px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin:24px 0;
+}
+
+.metric {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+}
+
+.metric-label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.metric-value {
+  display:block;
+  font-family:Manrope,sans-serif;
+  font-size:32px;
+  font-weight:800;
+  color:var(--emerald);
+  margin:16px 0;
+}
+
+.metric small {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.panel-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+}
+
+.panel h3 {
+  font-size:17px;
+  margin:0 0 6px;
+}
+
+.panel-description {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+.operation-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:17px 0;
+  border-bottom:1px solid #e8ece9;
+  font-size:13px;
+}
+
+.operation-row:last-child {
+  border-bottom:0;
+}
+
+.operation-row span {
+  font-size:11px;
+  color:var(--muted);
+  text-align:right;
+}
+
+.currency-code {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#edf2ef;
+  color:var(--emerald);
+  width:42px;
+  height:34px;
+  border-radius:7px;
+  font-weight:700;
+  margin-right:8px;
+  font-size:11px;
+}
+
+.empty-state {
+  padding:35px 15px;
+  text-align:center;
+  border:1px dashed var(--border);
+  border-radius:9px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.status-label {
+  display:inline-block;
+  background:#e8efeb;
+  color:var(--emerald);
+  border-radius:5px;
+  padding:6px 9px;
+  font-size:11px;
+}
+
+.module-list {
+  padding:0;
+  list-style:none;
+}
+
+.module-list li {
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+
+.footer {
+  padding:24px 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+@media(max-width:1100px) {
+  .metrics {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .panel-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:760px) {
   .login-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
-
   .brand-panel {
-    padding: 30px;
+    padding:30px;
   }
-
   .brand-panel h1 {
-    font-size: 30px;
-    margin-top: 30px;
+    font-size:30px;
+    margin-top:30px;
   }
-
   .login-panel {
-    padding: 35px 24px;
+    padding:35px 24px;
+  }
+  .admin-layout {
+    grid-template-columns:1fr;
+  }
+  .sidebar {
+    display:none;
+  }
+  .sidebar.open {
+    display:block;
+  }
+  .menu-button {
+    display:block;
+  }
+  .content {
+    padding:20px 16px;
+  }
+  .topbar {
+    padding:15px;
+  }
+  .page-heading {
+    display:block;
+  }
+  .page-heading h2 {
+    font-size:26px;
+  }
+  .metric {
+    padding:16px;
+  }
+  .metric-value {
+    font-size:27px;
+  }
+  .panel {
+    padding:17px;
+  }
+  .metrics {
+    gap:10px;
   }
 }
 </style>
@@ -221,90 +526,283 @@ button:disabled {
 
 <main id="loginScreen" class="login-layout">
 
-  <section class="brand-panel">
-    <div>
-      <div class="brand-name">CROWN CREST</div>
-      <div class="brand-subtitle">FINANCIAL</div>
+<section class="brand-panel">
+  <div>
+    <div class="brand-name">CROWN CREST</div>
+    <div class="brand-subtitle">FINANCIAL</div>
+  </div>
+
+  <div>
+    <div class="eyebrow" style="color:#c6a76a">
+      Administration & Operations
     </div>
 
-    <div>
-      <div class="eyebrow" style="color:#c6a76a">
-        Administration & Operations
-      </div>
+    <h1>Precision in every operation.</h1>
 
-      <h1>Precision in every operation.</h1>
+    <p>
+      A centralized workspace for account
+      administration, operational oversight,
+      financial reporting and security management.
+    </p>
+  </div>
 
-      <p>
-        A centralized workspace for account
-        administration, operational oversight,
-        financial reporting and security management.
-      </p>
-    </div>
+  <small>Restricted administrative access</small>
+</section>
 
-    <small>Restricted administrative access</small>
-  </section>
+<section class="login-panel">
+<form id="loginForm" class="login-form">
 
-  <section class="login-panel">
-    <form id="loginForm" class="login-form">
-      <div class="eyebrow">Authorized personnel</div>
+  <div class="eyebrow">Authorized personnel</div>
 
-      <h2>Administrator sign in</h2>
+  <h2>Administrator sign in</h2>
 
-      <p class="muted">
-        Enter your authorized account credentials
-        to access the administration centre.
-      </p>
+  <p class="muted">
+    Enter your authorized account credentials
+    to access the administration centre.
+  </p>
 
-      <label for="email">Email address</label>
-      <input id="email" type="email"
-        autocomplete="username" required>
+  <label for="email">Email address</label>
 
-      <label for="password">Password</label>
+  <input id="email" type="email"
+    autocomplete="username" required>
 
-      <div class="password-field">
-        <input id="password" type="password"
-          autocomplete="current-password" required>
+  <label for="password">Password</label>
 
-        <button id="togglePassword"
-          type="button"
-          aria-label="Show password"
-          aria-pressed="false">Show</button>
-      </div>
+  <div class="password-field">
+    <input id="password" type="password"
+      autocomplete="current-password" required>
 
-      <button id="loginButton" type="submit" disabled>
-        Connecting...
-      </button>
+    <button id="togglePassword" type="button"
+      aria-label="Show password"
+      aria-pressed="false">Show</button>
+  </div>
 
-      <div id="message" role="alert"
-        aria-live="polite"></div>
+  <button id="loginButton" type="submit"
+    class="primary-button" disabled>
+    Connecting...
+  </button>
 
-      <div class="security-note">
-        Access is restricted to authorized administrators.
-        Account permissions are verified through the
-        authentication service.
-      </div>
-    </form>
-  </section>
+  <div id="message" role="alert"
+    aria-live="polite"></div>
 
+  <div class="security-note">
+    Access is restricted to authorized administrators.
+    Account permissions are verified through the
+    authentication service.
+  </div>
+
+</form>
+</section>
 </main>
 
 <section id="workspace" hidden>
-  <div class="eyebrow">Crown Crest Financial</div>
 
-  <h2>Administration Centre</h2>
+<div class="admin-layout">
 
-  <p id="adminRole"></p>
+<aside id="sidebar" class="sidebar">
 
-  <p class="muted">
-    Administrator authentication successful.
-    Operational modules will be connected here.
-  </p>
+  <div class="sidebar-brand">
+    <div class="brand-name">CROWN CREST</div>
+    <div class="brand-subtitle">FINANCIAL</div>
+  </div>
 
-  <button id="logoutButton" type="button">
+  <nav id="navigation"></nav>
+
+  <div class="footer">
+    Administration & Operations<br>
+    Restricted workspace
+  </div>
+
+</aside>
+
+<main class="admin-main">
+
+<header class="topbar">
+
+  <div class="topbar-actions">
+    <button id="menuButton" class="menu-button"
+      type="button" aria-label="Toggle navigation"
+      aria-expanded="false">&#9776;</button>
+
+    <div>
+      <div class="topbar-title">
+        Administration Centre
+      </div>
+      <p id="adminRole"></p>
+    </div>
+  </div>
+
+  <button id="logoutButton"
+    class="logout-button" type="button">
     Sign out
   </button>
 
+</header>
+
+<div class="content">
+
+  <div class="eyebrow">
+    MANAGEMENT / OPERATIONS
+  </div>
+
+  <div class="page-heading">
+    <div>
+      <h2 id="sectionTitle">Executive overview</h2>
+      <p class="muted" id="sectionDescription">
+        Account administration, reporting
+        and operational oversight.
+      </p>
+    </div>
+
+    <div id="currentDate" class="date-label"></div>
+  </div>
+
+  <div class="notice">
+    Development workspace. Customer management and
+    financial operations are awaiting secure integration.
+    No real financial transactions are processed here.
+  </div>
+
+  <div id="overviewContent">
+
+    <div class="metrics">
+
+      <div class="metric">
+        <div class="metric-label">Total accounts</div>
+        <strong class="metric-value">—</strong>
+        <small>Awaiting connection</small>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">Active customers</div>
+        <strong class="metric-value">—</strong>
+        <small>Awaiting connection</small>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">Pending transactions</div>
+        <strong class="metric-value">—</strong>
+        <small>Awaiting connection</small>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">Security alerts</div>
+        <strong class="metric-value">—</strong>
+        <small>Awaiting connection</small>
+      </div>
+
+    </div>
+
+    <div class="panel-grid">
+
+      <section class="panel">
+
+        <h3>Currency overview</h3>
+
+        <div class="panel-description">
+          Account reporting by currency
+        </div>
+
+        <div class="operation-row">
+          <div>
+            <span class="currency-code">USD</span>
+            US Dollar
+          </div>
+          <span>Not connected</span>
+        </div>
+
+        <div class="operation-row">
+          <div>
+            <span class="currency-code">EUR</span>
+            Euro
+          </div>
+          <span>Not connected</span>
+        </div>
+
+        <div class="operation-row">
+          <div>
+            <span class="currency-code">GBP</span>
+            British Pound
+          </div>
+          <span>Not connected</span>
+        </div>
+
+      </section>
+
+      <section class="panel">
+
+        <h3>Operational oversight</h3>
+
+        <div class="panel-description">
+          Workspace connection status
+        </div>
+
+        <div class="operation-row">
+          Administrator authentication
+          <div class="status-label">Authenticated</div>
+        </div>
+
+        <div class="operation-row">
+          Customer verification
+          <span>Pending integration</span>
+        </div>
+
+        <div class="operation-row">
+          Risk monitoring
+          <span>Pending integration</span>
+        </div>
+
+        <div class="operation-row">
+          Audit reporting
+          <span>Pending integration</span>
+        </div>
+
+      </section>
+
+    </div>
+
+    <section class="panel">
+      <h3>Recent transaction activity</h3>
+      <div class="panel-description">
+        Transaction monitoring and reporting
+      </div>
+      <div class="empty-state">
+        Transaction data is not connected.<br>
+        Records will appear after authorized integration.
+      </div>
+    </section>
+
+  </div>
+
+  <section id="moduleContent" class="panel" hidden>
+
+    <h3 id="moduleTitle"></h3>
+
+    <div class="panel-description">
+      Planned operational capabilities
+    </div>
+
+    <ul id="moduleFeatures" class="module-list"></ul>
+
+    <div class="empty-state">
+      This module is awaiting secure backend
+      integration and authorization testing.
+      No operational actions are enabled.
+    </div>
+
+  </section>
+
   <p id="logoutMessage" role="alert"></p>
+
+  <footer class="footer">
+    Crown Crest Financial<br>
+    Administration & Operations Centre<br>
+    Restricted administrative workspace
+  </footer>
+
+</div>
+</main>
+</div>
 </section>
 
 <script>
@@ -316,20 +814,223 @@ const toggle = document.getElementById('togglePassword');
 
 let client = null;
 
-toggle.addEventListener('click', function () {
+const groups = [
+  {
+    title:'WORKSPACE',
+    items:[
+      ['Overview','Executive overview','▦',[]],
+      ['Customers','Customer directory','◎',[
+        'Customer search and account profiles',
+        'Registration review',
+        'Customer activity history'
+      ]],
+      ['Accounts','Account management','▤',[
+        'Account status review',
+        'Authorized freeze and unfreeze requests',
+        'Account restrictions and limits'
+      ]],
+      ['Verification','Verification centre','✓',[
+        'Verification status review',
+        'Approval workflow',
+        'Verification audit history'
+      ]]
+    ]
+  },
+  {
+    title:'FINANCIAL OPERATIONS',
+    items:[
+      ['Transactions','Transactions','⇄',[
+        'Transaction monitoring',
+        'Settlement status review',
+        'Authorized transaction holds'
+      ]],
+      ['Funding','Funding requests','＋',[
+        'Verified deposit review',
+        'Authorized funding requests',
+        'Documented ledger corrections'
+      ]],
+      ['Withdrawals','Withdrawals','↗',[
+        'Withdrawal request review',
+        'Authorization workflow',
+        'Settlement monitoring'
+      ]],
+      ['Cards','Card management','▣',[
+        'Card status monitoring',
+        'Authorized card restrictions',
+        'Card activity review'
+      ]],
+      ['Savings','Savings','◇',[
+        'Savings account overview',
+        'Savings goal monitoring'
+      ]],
+      ['Investments','Investments','↗',[
+        'Investment position overview',
+        'Portfolio reporting'
+      ]]
+    ]
+  },
+  {
+    title:'RISK & ADMINISTRATION',
+    items:[
+      ['Security','Risk & security','◈',[
+        'Security event review',
+        'Password and PIN reset requests',
+        'Session management'
+      ]],
+      ['Fraud','Fraud investigations','!',[
+        'Case review',
+        'Investigation notes',
+        'Risk assessment'
+      ]],
+      ['Support','Customer support','○',[
+        'Support ticket review',
+        'Customer enquiries',
+        'Case resolution'
+      ]],
+      ['Audit','Audit records','▤',[
+        'Administrative activity history',
+        'Authorization records',
+        'Security audit reporting'
+      ]],
+      ['Settings','Settings','⚙',[
+        'Administrator roles',
+        'Permission management',
+        'Workspace preferences'
+      ]]
+    ]
+  }
+];
+
+const navigation = document.getElementById('navigation');
+const sidebar = document.getElementById('sidebar');
+const menuButton = document.getElementById('menuButton');
+
+function closeMenu() {
+  sidebar.classList.remove('open');
+  menuButton.setAttribute('aria-expanded','false');
+}
+
+function openSection(item,navButton) {
+
+  document.querySelectorAll('.nav-button')
+    .forEach(function(element) {
+      element.classList.remove('active');
+    });
+
+  navButton.classList.add('active');
+
+  const overview = item[0] === 'Overview';
+
+  document.getElementById('sectionTitle')
+    .textContent = item[1];
+
+  document.getElementById('sectionDescription')
+    .textContent = overview
+      ? 'Account administration, reporting and operational oversight.'
+      : 'Operational management and administrative review.';
+
+  document.getElementById('overviewContent')
+    .hidden = !overview;
+
+  document.getElementById('moduleContent')
+    .hidden = overview;
+
+  document.getElementById('moduleTitle')
+    .textContent = item[1];
+
+  const features =
+    document.getElementById('moduleFeatures');
+
+  features.replaceChildren();
+
+  item[3].forEach(function(feature) {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    features.appendChild(li);
+  });
+
+  closeMenu();
+}
+
+groups.forEach(function(group) {
+
+  const heading = document.createElement('div');
+
+  heading.className = 'nav-heading';
+  heading.textContent = group.title;
+  navigation.appendChild(heading);
+
+  group.items.forEach(function(item) {
+
+    const navButton = document.createElement('button');
+
+    navButton.type = 'button';
+    navButton.className = 'nav-button';
+
+    if (item[0] === 'Overview') {
+      navButton.classList.add('active');
+    }
+
+    const symbol = document.createElement('span');
+
+    symbol.className = 'nav-symbol';
+    symbol.textContent = item[2];
+    symbol.setAttribute('aria-hidden','true');
+
+    navButton.appendChild(symbol);
+    navButton.appendChild(
+      document.createTextNode(item[1])
+    );
+
+    navButton.addEventListener('click',function() {
+      openSection(item,navButton);
+    });
+
+    navigation.appendChild(navButton);
+  });
+});
+
+menuButton.addEventListener('click',function() {
+  const open = sidebar.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(open));
+});
+
+document.getElementById('currentDate').textContent =
+  new Intl.DateTimeFormat('en-GB',{
+    weekday:'long',
+    day:'numeric',
+    month:'long',
+    year:'numeric'
+  }).format(new Date());
+
+toggle.addEventListener('click',function() {
+
   const visible = password.type === 'password';
 
   password.type = visible ? 'text' : 'password';
   toggle.textContent = visible ? 'Hide' : 'Show';
-  toggle.setAttribute('aria-pressed', String(visible));
+
+  toggle.setAttribute('aria-pressed',String(visible));
+
   toggle.setAttribute(
     'aria-label',
     visible ? 'Hide password' : 'Show password'
   );
 });
 
+function connectionFailed() {
+
+  message.textContent =
+    'Unable to load the authentication service. Please refresh the page and check your connection.';
+
+  button.disabled = true;
+  button.textContent = 'Connection unavailable';
+}
+
 function initializeSupabase() {
+
   try {
+
     if (!window.supabase ||
         !window.supabase.createClient) {
       throw new Error('Authentication library unavailable.');
@@ -339,10 +1040,10 @@ function initializeSupabase() {
       'https://fltosshzfgndwgtpgrbt.supabase.co',
       'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr',
       {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: true,
-          detectSessionInUrl: false
+        auth:{
+          persistSession:false,
+          autoRefreshToken:true,
+          detectSessionInUrl:false
         }
       }
     );
@@ -351,21 +1052,31 @@ function initializeSupabase() {
     button.textContent = 'Sign in securely';
     message.textContent = '';
 
-  } catch (error) {
+    client.auth.onAuthStateChange(function(event) {
+
+      if (event === 'SIGNED_OUT') {
+
+        document.getElementById('workspace')
+          .hidden = true;
+
+        document.getElementById('loginScreen')
+          .hidden = false;
+
+        document.getElementById('adminRole')
+          .textContent = '';
+
+        closeMenu();
+      }
+    });
+
+  } catch(error) {
     connectionFailed();
   }
 }
 
-function connectionFailed() {
-  message.textContent =
-    'Unable to load the authentication service. Please refresh the page and check your connection.';
-
-  button.disabled = true;
-  button.textContent = 'Connection unavailable';
-}
-
 async function verifyAdmin() {
-  const { data, error } =
+
+  const {data,error} =
     await client.rpc('get_admin_role');
 
   const allowedRoles = [
@@ -376,18 +1087,22 @@ async function verifyAdmin() {
   ];
 
   if (error || !allowedRoles.includes(data)) {
+
     await client.auth.signOut();
+
     throw new Error('Administrator access denied.');
   }
 
   document.getElementById('adminRole').textContent =
-    'Authorized role: ' + data.replace(/_/g, ' ');
+    'Authorized role: ' + data.replace(/_/g,' ');
 
   document.getElementById('loginScreen').hidden = true;
+
   document.getElementById('workspace').hidden = false;
 }
 
-form.addEventListener('submit', async function(event) {
+form.addEventListener('submit',async function(event) {
+
   event.preventDefault();
 
   if (!client) {
@@ -400,13 +1115,15 @@ form.addEventListener('submit', async function(event) {
   button.textContent = 'Verifying access...';
 
   try {
-    const { error } =
+
+    const {error} =
       await client.auth.signInWithPassword({
-        email: document.getElementById('email').value.trim(),
-        password: password.value
+        email:document.getElementById('email').value.trim(),
+        password:password.value
       });
 
     if (error) {
+
       throw new Error(
         'Unable to sign in. Check your credentials or connection.'
       );
@@ -414,22 +1131,23 @@ form.addEventListener('submit', async function(event) {
 
     await verifyAdmin();
 
-  } catch (error) {
+  } catch(error) {
+
     message.textContent =
       error.message || 'Authentication failed.';
 
-    if (client) {
-      try {
-        await client.auth.signOut();
-      } catch (_) {}
-    }
+    try {
+      await client.auth.signOut();
+    } catch (_) {}
 
   } finally {
+
     password.value = '';
     password.type = 'password';
     toggle.textContent = 'Show';
-    toggle.setAttribute('aria-pressed', 'false');
-    toggle.setAttribute('aria-label', 'Show password');
+
+    toggle.setAttribute('aria-pressed','false');
+    toggle.setAttribute('aria-label','Show password');
 
     button.disabled = false;
     button.textContent = 'Sign in securely';
@@ -437,22 +1155,25 @@ form.addEventListener('submit', async function(event) {
 });
 
 document.getElementById('logoutButton')
-.addEventListener('click', async function() {
+.addEventListener('click',async function() {
+
   const logoutButton =
     document.getElementById('logoutButton');
 
   logoutButton.disabled = true;
 
   try {
-    const { error } = await client.auth.signOut();
+
+    const {error} = await client.auth.signOut();
 
     if (error) throw error;
 
     location.reload();
 
-  } catch (error) {
-    document.getElementById('logoutMessage').textContent =
-      'Unable to sign out. Please try again.';
+  } catch(error) {
+
+    document.getElementById('logoutMessage')
+      .textContent = 'Unable to sign out. Please try again.';
 
     logoutButton.disabled = false;
   }
