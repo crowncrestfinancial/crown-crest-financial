@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1420">
+
+<title>Create Your Account | Crown Crest Financial</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #0b1420;
+    --navy2: #111f2e;
+    --gold: #d6b778;
+    --gold-light: #edd9a9;
+    --white: #ffffff;
+    --muted: #8190a0;
+    --border: #e6e9ed;
+    --dark: #182433;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f5f7;
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+    height: 82px;
+    background: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 1.5px;
+}
+
+.logo small {
+    display: block;
+    color: #aeb9c4;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-top: 3px;
+}
+
+.header-right {
+    color: #c0cbd5;
+    font-size: 13px;
+}
+
+.header-right a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 8px;
+}
+
+/* MAIN LAYOUT */
+
+.main {
+    max-width: 1250px;
+    margin: 55px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 65px rgba(15,28,42,.09);
+}
+
+/* LEFT PANEL */
+
+.intro {
+    background:
+    radial-gradient(circle at 90% 10%, rgba(214,183,120,.15), transparent 35%),
+    linear-gradient(145deg,#0b1420,#15283a);
+    padding: 65px 48px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 760px;
+}
+
+.intro:after {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(214,183,120,.15);
+    border-radius: 50%;
+    right: -200px;
+    bottom: 100px;
+    box-shadow: 0 0 0 35px rgba(214,183,120,.025),
+                0 0 0 75px rgba(214,183,120,.02);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 23px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(37px,4vw,51px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 23px;
+}
+
+.intro h1 span {
+    color: var(--gold);
+}
+
+.intro-text {
+    color: #b5c1cd;
+    line-height: 1.9;
+    font-size: 14px;
+    max-width: 380px;
+}
+
+.benefits {
+    margin-top: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.benefit-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(214,183,120,.35);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.benefit strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.benefit small {
+    color: #9eacb9;
+    font-size: 11px;
+}
+
+.intro-bottom {
+    color: #8494a3;
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+/* RIGHT PANEL */
+
+.form-panel {
+    padding: 52px 55px;
+    background: #fff;
+}
+
+.form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.step-label {
+    color: #a17e3e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.step-number {
+    color: #8793a0;
+    font-size: 12px;
+}
+
+.progress {
+    height: 4px;
+    background: #edf0f2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 37px;
+}
+
+.progress-fill {
+    width: 50%;
+    height: 100%;
+    background: var(--gold);
+    transition: width .3s;
+}
+
+.form-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: #182433;
+    margin-bottom: 9px;
+}
+
+.form-subtitle {
+    font-size: 13px;
+    color: #87919c;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+/* INPUTS */
+
+.section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #a17e3e;
+    margin: 30px 0 19px;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 17px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    color: #334254;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 49px;
+    border: 1px solid #dfe4e9;
+    background: #fbfcfd;
+    border-radius: 5px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #243344;
+    outline: none;
+    transition: .2s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #c5a465;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(214,183,120,.12);
+}
+
+.field input::placeholder {
+    color: #aab2bb;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 60px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 16px;
+    border: none;
+    background: none;
+    color: #8a96a3;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.strength {
+    height: 4px;
+    display: flex;
+    gap: 4px;
+    margin-top: 9px;
+}
+
+.strength span {
+    flex: 1;
+    background: #e9edf0;
+    border-radius: 5px;
+}
+
+.strength span.active {
+    background: var(--gold);
+}
+
+.strength-text {
+    color: #929da8;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* CURRENCY CARDS */
+
+.currency-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 11px;
+    margin-bottom: 25px;
+}
+
+.currency-card {
+    border: 1px solid #dfe4e9;
+    background: #fff;
+    padding: 17px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s;
+}
+
+.currency-card:hover {
+    border-color: #c5a465;
+}
+
+.currency-card.selected {
+    border: 1.5px solid #bd9b5c;
+    background: #fcf9f2;
+    box-shadow: 0 0 0 3px rgba(214,183,120,.12);
+}
+
+.currency-symbol {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #ad8a4b;
+    margin-bottom: 5px;
+}
+
+.currency-card strong {
+    display: block;
+    font-size: 12px;
+    color: #273747;
+}
+
+.currency-card small {
+    color: #8d98a3;
+    font-size: 10px;
+}
+
+.currency-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* TERMS */
+
+.terms {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 25px 0;
+    color: #818d99;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #bd9b5c;
+}
+
+.terms a {
+    color: #a17e3e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.submit-btn {
+    height: 54px;
+    width: 100%;
+    background: linear-gradient(110deg,#d0ae70,#e6cb94);
+    border: none;
+    border-radius: 5px;
+    color: #172433;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(180,145,80,.2);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.security-note {
+    text-align: center;
+    color: #9ba5ae;
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+/* MESSAGES */
+
+.message {
+    display: none;
+    padding: 13px 15px;
+    font-size: 12px;
+    line-height: 1.7;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.message.error {
+    display: block;
+    background: #fff1f0;
+    color: #a23b36;
+    border: 1px solid #f3d1ce;
+}
+
+.message.success {
+    display: block;
+    background: #eff9f2;
+    color: #286b40;
+    border: 1px solid #cce8d4;
+}
+
+/* VERIFICATION */
+
+.verification {
+    display: none;
+}
+
+.verify-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #faf5e9;
+    border: 1px solid #eadbb8;
+    color: #b18d4c;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.otp-input {
+    width: 100%;
+    height: 60px;
+    border: 1px solid #dfe4e9;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 12px;
+    outline: none;
+    margin: 15px 0 25px;
+}
+
+.otp-input:focus {
+    border-color: #c5a465;
+}
+
+.resend {
+    text-align: center;
+    font-size: 12px;
+    color: #87919c;
+    margin-top: 20px;
+}
+
+.resend button {
+    background: none;
+    border: none;
+    color: #a17e3e;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 5px 20px 35px;
+    color: #8a96a2;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+    .main {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        margin: 35px auto;
+    }
+
+    .intro {
+        min-height: auto;
+        padding: 40px;
+    }
+
+    .intro-bottom {
+        margin-top: 35px;
+    }
+
+    .benefits {
+        margin-top: 35px;
+    }
+
+    .form-panel {
+        padding: 40px;
+    }
+}
+
+@media(max-width:550px) {
+    .header {
+        height: 70px;
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-right {
+        font-size: 11px;
+    }
+
+    .main {
+        margin: 15px 10px 25px;
+        padding: 0;
+        border-radius: 9px;
+    }
+
+    .intro {
+        padding: 35px 25px;
+    }
+
+    .intro h1 {
+        font-size: 37px;
+    }
+
+    .form-panel {
+        padding: 32px 22px;
+    }
+
+    .form-heading {
+        font-size: 29px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .currency-grid {
+        gap: 7px;
+    }
+
+    .currency-card {
+        padding: 14px 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        CROWN CREST
+        <small>FINANCIAL</small>
+    </div>
+
+    <div class="header-right">
+        Already a member?
+        <a href="signin.html">Sign in</a>
+    </div>
+
+</header>
+
+<main class="main">
+
+    <aside class="intro">
+
+        <div>
+
+            <div class="eyebrow">A more considered financial experience</div>
+
+            <h1>
+                Your financial future deserves
+                <span>better.</span>
+            </h1>
+
+            <p class="intro-text">
+                Discover a more considered way to manage your financial
+                life. Create your Crown Crest account and take the first
+                step towards a more organised financial experience.
+            </p>
+
+            <div class="benefits">
+
+                <div class="benefit">
+                    <div class="benefit-icon">◇</div>
+                    <div>
+                        <strong>Designed around you</strong>
+                        <small>A personal financial experience.</small>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <div class="benefit-icon">⌘</div>
+                    <div>
+                        <strong>Security-conscious design</strong>
+                        <small>Email verification and protected access.</small>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <div class="benefit-icon">◎</div>
+                    <div>
+                        <strong>International currency options</strong>
+                        <small>USD, EUR and GBP account preferences.</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="intro-bottom">
+            CROWN CREST FINANCIAL<br>
+            PLATFORM PREVIEW · 2026
+        </div>
+
+    </aside>
+
+    <section class="form-panel">
+
+        <div id="registration">
+
+            <div class="form-top">
+                <div class="step-label">ACCOUNT REGISTRATION</div>
+                <div class="step-number">STEP 01 OF 02</div>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill"></div>
+            </div>
+
+            <h2 class="form-heading">Create your account</h2>
+
+            <p class="form-subtitle">
+                Please provide your details exactly as they appear
+                on your official identification documents.
+            </p>
+
+            <div id="signupMessage" class="message"></div>
+
+            <form id="signupForm">
+
+                <div class="section-title">01 — Personal information</div>
+
+                <div class="field">
+                    <label for="fullName">Full legal name</label>
+                    <input id="fullName" type="text"
+                    placeholder="Enter your full name"
+                    autocomplete="name" required>
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="phone">Phone number</label>
+                        <input id="phone" type="tel"
+                        placeholder="+1 000 000 0000"
+                        autocomplete="tel" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="country">Country of residence</label>
+                        <input id="country" type="text"
+                        placeholder="Your country"
+                        autocomplete="country-name" required>
+                    </div>
+
+                </div>
+
+                <div class="section-title">02 — Account credentials</div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email"
+                    placeholder="name@example.com"
+                    autocomplete="email" required>
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="password">Create password</label>
+
+                        <div class="password-wrap">
+                            <input id="password" type="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password" required>
+
+                            <button type="button"
+                            class="toggle-password"
+                            data-target="password">SHOW</button>
+                        </div>
+
+                        <div class="strength">
+                            <span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+
+                        <div class="strength-text" id="strengthText">
+                            Password strength
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirm password</label>
+
+                        <div class="password-wrap">
+                            <input id="confirmPassword" type="password"
+                            placeholder="Repeat your password"
+                            minlength="8"
+                            autocomplete="new-password" required>
+
+                            <button type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword">SHOW</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="section-title">03 — Account currency</div>
+
+                <p style="font-size:12px;color:#87919c;margin-bottom:15px;line-height:1.7">
+                    Select the primary currency for your account.
+                </p>
+
+                <div class="currency-grid">
+
+                    <label class="currency-card">
+                        <input type="radio" name="currency" value="USD">
+                        <div class="currency-symbol">$</div>
+                        <strong>USD</strong>
+                        <small>US Dollar</small>
+                    </label>
+
+                    <label class="currency-card">
+                        <input type="radio" name="currency" value="EUR">
+                        <div class="currency-symbol">€</div>
+                        <strong>EUR</strong>
+                        <small>Euro</small>
+                    </label>
+
+                    <label class="currency-card">
+                        <input type="radio" name="currency" value="GBP">
+                        <div class="currency-symbol">£</div>
+                        <strong>GBP</strong>
+                        <small>British Pound</small>
+                    </label>
+
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+
+                    <label for="terms">
+                        I confirm that the information provided is accurate
+                        and agree to the platform's
+                        <a href="terms.html">Terms of Use</a>
+                        and
+                        <a href="privacy.html">Privacy Policy</a>.
+                        I understand this is currently a platform preview.
+                    </label>
+                </div>
+
+                <button class="submit-btn" id="signupButton" type="submit">
+                    CREATE MY ACCOUNT →
+                </button>
+
+                <div class="security-note">
+                    ◇ Your registration is protected by email verification.
+                </div>
+
+            </form>
+
+        </div>
+
+        <div id="verification" class="verification">
+
+            <div class="form-top">
+                <div class="step-label">EMAIL VERIFICATION</div>
+                <div class="step-number">STEP 02 OF 02</div>
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" style="width:100%"></div>
+            </div>
+
+            <div class="verify-icon">✉</div>
+
+            <h2 class="form-heading">Verify your email</h2>
+
+            <p class="form-subtitle">
+                We've sent a confirmation code to
+                <strong id="displayEmail"></strong>.
+                Enter the code below to complete your registration.
+            </p>
+
+            <div id="verifyMessage" class="message"></div>
+
+            <form id="verifyForm">
+
+                <label for="otp" style="font-size:12px;font-weight:600">
+                    SIX-DIGIT VERIFICATION CODE
+                </label>
+
+                <input class="otp-input"
+                id="otp"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                placeholder="000000"
+                autocomplete="one-time-code"
+                required>
+
+                <button class="submit-btn"
+                type="submit"
+                id="verifyButton">
+                    VERIFY MY EMAIL →
+                </button>
+
+            </form>
+
+            <div class="resend">
+                Didn't receive the code?
+                <button type="button" id="resendButton">Resend code</button>
+            </div>
+
+        </div>
+
+        <div id="complete" class="verification">
+
+            <div class="verify-icon">✓</div>
+
+            <h2 class="form-heading">Email verified</h2>
+
+            <p class="form-subtitle">
+                Your email address has been successfully verified.
+                Your registration is complete.
+            </p>
+
+            <div class="message success">
+                Welcome to Crown Crest Financial.
+                Your account is ready for the next setup stage.
+            </div>
+
+            <button class="submit-btn" type="button"
+            onclick="window.location.href='signin.html'">
+                CONTINUE TO SIGN IN →
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    Crown Crest Financial · Platform Preview<br>
+    This prototype does not provide licensed banking services
+    or process real financial transactions.
+</footer>
+
+<script>
+const SUPABASE_URL =
+'https://fltosshzfgndwgtpgrbt.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr';
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const signupForm = document.getElementById('signupForm');
+
+const signupMessage = document.getElementById('signupMessage');
+
+const verifyMessage = document.getElementById('verifyMessage');
+
+let registrationEmail = '';
+
+function message(element, text, type) {
+    element.textContent = text;
+    element.className = 'message ' + type;
+}
+
+function showStage(stage) {
+    document.getElementById('registration').classList.add('hidden');
+    document.getElementById('verification').style.display = 'none';
+    document.getElementById('complete').style.display = 'none';
+
+    if (stage === 'registration') {
+        document.getElementById('registration').classList.remove('hidden');
+    }
+
+    if (stage === 'verification') {
+        document.getElementById('verification').style.display = 'block';
+    }
+
+    if (stage === 'complete') {
+        document.getElementById('complete').style.display = 'block';
+    }
+}
+
+/* PASSWORD VISIBILITY */
+
+document.querySelectorAll('.toggle-password').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const input = document.getElementById(button.dataset.target);
+
+        input.type = input.type === 'password' ? 'text' : 'password';
+
+        button.textContent = input.type === 'password' ? 'SHOW' : 'HIDE';
+
+    });
+
+});
+
+/* PASSWORD STRENGTH */
+
+document.getElementById('password').addEventListener('input', function() {
+
+    const value = this.value;
+
+    let score = 0;
+
+    if (value.length >= 8) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    document.querySelectorAll('.strength span').forEach((span,index) => {
+        span.classList.toggle('active', index < score);
+    });
+
+    const labels = [
+        'Password strength',
+        'Weak password',
+        'Fair password',
+        'Good password',
+        'Strong password'
+    ];
+
+    document.getElementById('strengthText').textContent = labels[score];
+
+});
+
+/* CURRENCY SELECTION */
+
+document.querySelectorAll('.currency-card').forEach(card => {
+
+    card.addEventListener('click', () => {
+
+        document.querySelectorAll('.currency-card').forEach(item => {
+            item.classList.remove('selected');
+        });
+
+        card.classList.add('selected');
+
+    });
+
+});
+
+/* REGISTRATION */
+
+signupForm.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById('signupButton');
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const country = document.getElementById('country').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    const currency = document.querySelector(
+        'input[name="currency"]:checked'
+    );
+
+    signupMessage.className = 'message';
+
+    if (!currency) {
+        message(signupMessage, 'Please select your preferred account currency.', 'error');
+        return;
+    }
+
+    if (password.length < 8) {
+        message(signupMessage, 'Your password must contain at least 8 characters.', 'error');
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message(signupMessage, 'Your passwords do not match.', 'error');
+        return;
+    }
+
+    if (!document.getElementById('terms').checked) {
+        message(signupMessage, 'Please accept the terms before continuing.', 'error');
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'CREATING YOUR ACCOUNT...';
+
+    try {
+
+        const { data, error } = await supabase.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+                data: {
+                    full_name: fullName,
+                    phone: phone,
+                    country: country,
+                    preferred_currency: currency.value
+                }
+            }
+
+        });
+
+        if (error) throw error;
+
+        registrationEmail = email;
+
+        sessionStorage.setItem(
+            'crown_crest_signup_email',
+            email
+        );
+
+        if (data.session) {
+
+            showStage('complete');
+
+            return;
+
+        }
+
+        document.getElementById('displayEmail').textContent = email;
+
+        showStage('verification');
+
+    } catch(error) {
+
+        message(signupMessage, error.message, 'error');
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = 'CREATE MY ACCOUNT →';
+
+    }
+
+});
+
+/* EMAIL OTP VERIFICATION */
+
+document.getElementById('verifyForm').addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById('verifyButton');
+
+    const token = document.getElementById('otp').value.trim();
+
+    const email = registrationEmail ||
+        sessionStorage.getItem('crown_crest_signup_email');
+
+    if (!email) {
+        message(verifyMessage, 'Registration email not found. Please register again.', 'error');
+        return;
+    }
+
+    if (!/^[0-9]{6}$/.test(token)) {
+        message(verifyMessage, 'Please enter the six-digit code.', 'error');
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'VERIFYING...';
+
+    try {
+
+        const { data, error } = await supabase.auth.verifyOtp({
+
+            email: email,
+            token: token,
+            type: 'signup'
+
+        });
+
+        if (error) throw error;
+
+        sessionStorage.removeItem('crown_crest_signup_email');
+
+        showStage('complete');
+
+    } catch(error) {
+
+        message(verifyMessage, error.message, 'error');
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = 'VERIFY MY EMAIL →';
+
+    }
+
+});
+
+/* RESEND CODE */
+
+document.getElementById('resendButton').addEventListener('click', async function() {
+
+    const email = registrationEmail ||
+        sessionStorage.getItem('crown_crest_signup_email');
+
+    if (!email) {
+        message(verifyMessage, 'Registration email not found.', 'error');
+        return;
+    }
+
+    this.disabled = true;
+    this.textContent = 'Sending...';
+
+    try {
+
+        const { error } = await supabase.auth.resend({
+
+            type: 'signup',
+            email: email
+
+        });
+
+        if (error) throw error;
+
+        message(verifyMessage, 'A new verification code has been requested. Check your inbox.', 'success');
+
+    } catch(error) {
+
+        message(verifyMessage, error.message, 'error');
+
+    } finally {
+
+        this.disabled = false;
+        this.textContent = 'Resend code';
+
+    }
+
+});
+</script>
+
+</body>
+</html>
