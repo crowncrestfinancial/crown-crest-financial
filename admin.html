@@ -260,9 +260,11 @@ button:disabled {
   <button id="logoutButton">Sign out</button>
 </section>
 
-<script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const { createClient } = window.supabase;
 
 
 const supabase = createClient(
