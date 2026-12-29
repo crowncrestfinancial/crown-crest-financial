@@ -2404,6 +2404,22 @@ observer.observe(element);
 });
 
 </script>
+<script type="module">
+  import { createClient } from
+    'https://esm.sh/@supabase/supabase-js@2';
 
+  const SUPABASE_URL =
+    'https://fltosshzfgndwgtpgrbt.supabase.co';
+
+  const SUPABASE_ANON_KEY =
+    'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr';
+
+  window.crownCrestSupabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  console.log('Crown Crest database client initialized.');
+</script>
 </body>
 </html>
