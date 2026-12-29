@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,6 +32,7 @@ body {
 }
 
 .login-layout {
+  min-height: 100vh;
   min-height: 100dvh;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -137,6 +139,27 @@ button:disabled {
   cursor: wait;
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 75px;
+}
+
+.password-field button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  margin: 0;
+  padding: 8px;
+  background: transparent;
+  color: var(--emerald);
+  font-size: 13px;
+}
+
 .muted {
   color: var(--muted);
   line-height: 1.7;
@@ -156,6 +179,7 @@ button:disabled {
   font-size: 14px;
   margin-top: 15px;
   color: #a33636;
+  line-height: 1.6;
 }
 
 #workspace {
@@ -164,7 +188,13 @@ button:disabled {
   margin: auto;
 }
 
-[hidden] { display: none !important; }
+#logoutButton {
+  max-width: 200px;
+}
+
+[hidden] {
+  display: none !important;
+}
 
 @media(max-width: 760px) {
   .login-layout {
@@ -230,14 +260,23 @@ button:disabled {
         autocomplete="username" required>
 
       <label for="password">Password</label>
-      <input id="password" type="password"
-        autocomplete="current-password" required>
 
-      <button id="loginButton" type="submit">
-        Sign in securely
+      <div class="password-field">
+        <input id="password" type="password"
+          autocomplete="current-password" required>
+
+        <button id="togglePassword"
+          type="button"
+          aria-label="Show password"
+          aria-pressed="false">Show</button>
+      </div>
+
+      <button id="loginButton" type="submit" disabled>
+        Connecting...
       </button>
 
-      <div id="message" role="alert"></div>
+      <div id="message" role="alert"
+        aria-live="polite"></div>
 
       <div class="security-note">
         Access is restricted to authorized administrators.
@@ -251,82 +290,183 @@ button:disabled {
 
 <section id="workspace" hidden>
   <div class="eyebrow">Crown Crest Financial</div>
+
   <h2>Administration Centre</h2>
+
   <p id="adminRole"></p>
+
   <p class="muted">
     Administrator authentication successful.
     Operational modules will be connected here.
   </p>
-  <button id="logoutButton">Sign out</button>
+
+  <button id="logoutButton" type="button">
+    Sign out
+  </button>
+
+  <p id="logoutMessage" role="alert"></p>
 </section>
 
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const { createClient } = window.supabase;
-
-
-const supabase = createClient(
-  'https://fltosshzfgndwgtpgrbt.supabase.co',
-  'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr'
-);
-
-);
-
 const form = document.getElementById('loginForm');
 const message = document.getElementById('message');
 const button = document.getElementById('loginButton');
+const password = document.getElementById('password');
+const toggle = document.getElementById('togglePassword');
+
+let client = null;
+
+toggle.addEventListener('click', function () {
+  const visible = password.type === 'password';
+
+  password.type = visible ? 'text' : 'password';
+  toggle.textContent = visible ? 'Hide' : 'Show';
+  toggle.setAttribute('aria-pressed', String(visible));
+  toggle.setAttribute(
+    'aria-label',
+    visible ? 'Hide password' : 'Show password'
+  );
+});
+
+function initializeSupabase() {
+  try {
+    if (!window.supabase ||
+        !window.supabase.createClient) {
+      throw new Error('Authentication library unavailable.');
+    }
+
+    client = window.supabase.createClient(
+      'https://fltosshzfgndwgtpgrbt.supabase.co',
+      'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr',
+      {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: true,
+          detectSessionInUrl: false
+        }
+      }
+    );
+
+    button.disabled = false;
+    button.textContent = 'Sign in securely';
+    message.textContent = '';
+
+  } catch (error) {
+    connectionFailed();
+  }
+}
+
+function connectionFailed() {
+  message.textContent =
+    'Unable to load the authentication service. Please refresh the page and check your connection.';
+
+  button.disabled = true;
+  button.textContent = 'Connection unavailable';
+}
 
 async function verifyAdmin() {
   const { data, error } =
-    await supabase.rpc('get_admin_role');
+    await client.rpc('get_admin_role');
 
-  if (error || !data) {
-    await supabase.auth.signOut();
+  const allowedRoles = [
+    'super_admin',
+    'admin',
+    'support',
+    'compliance'
+  ];
+
+  if (error || !allowedRoles.includes(data)) {
+    await client.auth.signOut();
     throw new Error('Administrator access denied.');
   }
 
   document.getElementById('adminRole').textContent =
-    'Authorized role: ' + data.replaceAll('_', ' ');
+    'Authorized role: ' + data.replace(/_/g, ' ');
 
   document.getElementById('loginScreen').hidden = true;
   document.getElementById('workspace').hidden = false;
 }
 
-form.addEventListener('submit', async (event) => {
+form.addEventListener('submit', async function(event) {
   event.preventDefault();
+
+  if (!client) {
+    connectionFailed();
+    return;
+  }
+
   message.textContent = '';
   button.disabled = true;
   button.textContent = 'Verifying access...';
 
   try {
     const { error } =
-      await supabase.auth.signInWithPassword({
+      await client.auth.signInWithPassword({
         email: document.getElementById('email').value.trim(),
-        password: document.getElementById('password').value
+        password: password.value
       });
 
     if (error) {
-      throw new Error('Unable to sign in. Check your credentials.');
+      throw new Error(
+        'Unable to sign in. Check your credentials or connection.'
+      );
     }
 
     await verifyAdmin();
 
   } catch (error) {
-    message.textContent = error.message;
+    message.textContent =
+      error.message || 'Authentication failed.';
+
+    if (client) {
+      try {
+        await client.auth.signOut();
+      } catch (_) {}
+    }
+
   } finally {
-    document.getElementById('password').value = '';
+    password.value = '';
+    password.type = 'password';
+    toggle.textContent = 'Show';
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.setAttribute('aria-label', 'Show password');
+
     button.disabled = false;
     button.textContent = 'Sign in securely';
   }
 });
 
 document.getElementById('logoutButton')
-.addEventListener('click', async () => {
-  await supabase.auth.signOut();
-  location.reload();
+.addEventListener('click', async function() {
+  const logoutButton =
+    document.getElementById('logoutButton');
+
+  logoutButton.disabled = true;
+
+  try {
+    const { error } = await client.auth.signOut();
+
+    if (error) throw error;
+
+    location.reload();
+
+  } catch (error) {
+    document.getElementById('logoutMessage').textContent =
+      'Unable to sign out. Please try again.';
+
+    logoutButton.disabled = false;
+  }
 });
+
+const library = document.createElement('script');
+
+library.src =
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+
+library.onload = initializeSupabase;
+library.onerror = connectionFailed;
+
+document.head.appendChild(library);
 </script>
 
 </body>
