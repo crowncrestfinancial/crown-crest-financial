@@ -342,7 +342,292 @@ dialog p {line-height:1.7;color:#657080}
   .mobile-nav button.active {
     color:var(--green);
     font-weight:700;
+  } 
+/* CROWN CREST — PREMIUM DESIGN UPGRADE */
+
+:root {
+  --navy:#102438;
+  --green:#153e35;
+  --gold:#c6a76a;
+  --background:#f4f5f3;
+  --border:#e3e7e5;
+  --muted:#687681;
+}
+
+body {
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum";
+}
+
+header {
+  border-top:3px solid var(--gold);
+  box-shadow:0 2px 12px #10243806;
+}
+
+.brand {
+  gap:12px;
+}
+
+.brand svg {
+  width:30px;
+  height:30px;
+  stroke-width:1.5;
+}
+
+.brand strong {
+  letter-spacing:1.5px;
+}
+
+.avatar {
+  border:1px solid #c9d9d0;
+}
+
+h1 {
+  font-weight:700;
+  letter-spacing:-1.2px;
+}
+
+.subtitle {
+  font-size:13px;
+  line-height:1.6;
+}
+
+.notice {
+  background:#edf0ed;
+  border-left:3px solid #81998a;
+  border-radius:4px;
+  line-height:1.6;
+}
+
+.balance {
+  background:linear-gradient(
+    115deg,
+    #102f29 0%,
+    #194638 65%,
+    #245746 100%
+  );
+  border:1px solid #527362;
+  border-radius:15px;
+  box-shadow:0 8px 20px #153e351a;
+  padding:27px;
+}
+
+.balance::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:24px;
+  right:24px;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #c6a76a,
+    transparent
+  );
+}
+
+.balance::after {
+  width:300px;
+  height:300px;
+  right:-130px;
+  top:-140px;
+  border:1px solid #c6a76a35;
+  box-shadow:
+    0 0 0 18px #ffffff03,
+    0 0 0 36px #ffffff04,
+    0 0 0 54px #ffffff03;
+}
+
+.balance-top {
+  letter-spacing:1.1px;
+  font-size:10px;
+  font-weight:600;
+}
+
+.amount {
+  font-size:38px;
+  font-weight:600;
+  margin:18px 0 22px;
+  font-variant-numeric:tabular-nums;
+}
+
+.account-details {
+  letter-spacing:.2px;
+  font-size:11px;
+}
+
+.panel {
+  border-radius:12px;
+  box-shadow:0 3px 12px #10243804;
+  margin-top:20px;
+  scroll-margin-top:90px;
+}
+
+.section-heading h2 {
+  font-size:17px;
+  letter-spacing:-.4px;
+}
+
+.actions {
+  gap:11px;
+}
+
+.action {
+  background:#ffffff;
+  border:1px solid #e1e6e3;
+  border-radius:10px;
+  min-height:84px;
+  padding:16px;
+  font-weight:600;
+  box-shadow:0 2px 5px #10243803;
+  transition:
+    background .18s,
+    border-color .18s,
+    box-shadow .18s;
+}
+
+.action:hover {
+  background:#f3f7f4;
+  border-color:#a4b8aa;
+  box-shadow:0 3px 8px #153e350a;
+}
+
+.action svg {
+  width:23px;
+  height:23px;
+  stroke-width:1.6;
+}
+
+.transaction {
+  padding:18px 0;
+}
+
+.transaction-icon {
+  background:#edf3ef;
+  border:1px solid #e0e9e3;
+  width:44px;
+  height:44px;
+}
+
+.transaction-details strong {
+  font-size:13px;
+}
+
+.transaction-details small {
+  font-size:11px;
+  letter-spacing:.1px;
+}
+
+.transaction-amount {
+  font-variant-numeric:tabular-nums;
+}
+
+.support {
+  background:#fafbf9;
+  border-left:3px solid var(--gold);
+  padding:22px;
+}
+
+.support > svg {
+  color:var(--green);
+  width:28px;
+  height:28px;
+  stroke-width:1.5;
+}
+
+.nav-item {
+  border-radius:8px;
+}
+
+.nav-item.active {
+  border-left:3px solid var(--green);
+}
+
+.mobile-nav {
+  box-shadow:0 -4px 18px #10243808;
+}
+
+.mobile-nav button.active svg {
+  stroke-width:2.4;
+}
+
+.mobile-nav button.active {
+  position:relative;
+}
+
+.mobile-nav button.active::before {
+  content:"";
+  position:absolute;
+  top:-12px;
+  width:24px;
+  height:3px;
+  background:var(--green);
+  border-radius:0 0 4px 4px;
+}
+
+dialog {
+  box-shadow:0 20px 60px #10243826;
+}
+
+.close {
+  font-weight:600;
+  min-height:45px;
+}
+
+@media(max-width:760px) {
+  header {
+    padding:0 16px;
+    height:68px;
   }
+
+  main {
+    padding:23px 16px 100px;
+  }
+
+  .brand {
+    gap:8px;
+  }
+
+  .brand svg {
+    width:26px;
+    height:26px;
+  }
+
+  .brand strong {
+    font-size:15px;
+    letter-spacing:1px;
+  }
+
+  .balance {
+    padding:23px;
+  }
+
+  .amount {
+    font-size:34px;
+  }
+
+  .action {
+    min-height:82px;
+    padding:13px;
+    font-size:12px;
+    gap:8px;
+  }
+
+  .action svg {
+    width:21px;
+    height:21px;
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  .support {
+    padding:18px;
+  }
+}
+
   .mobile-nav svg {width:21px}
 }
 </style>
