@@ -1186,5 +1186,145 @@ setInterval(updateGreeting,60000);
 if(window.lucide) lucide.createIcons();
 </script>
 
+<style>
+/* CROWN CREST — PREMIUM DESIGN UPGRADE */
+
+:root {
+  --cc-navy: #101a25;
+  --cc-emerald: #174638;
+  --cc-gold: #c6a76a;
+  --cc-paper: #f5f6f4;
+  --cc-border: #e2e7e4;
+}
+
+body {
+  background: var(--cc-paper);
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.card,
+.panel,
+.balance-card,
+.account-card,
+.summary-card,
+.savings-card,
+.investment-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(16,26,37,.055);
+  transition: transform .2s ease,
+              box-shadow .2s ease;
+}
+
+.balance-card {
+  background: linear-gradient(
+    125deg,
+    #102e27 0%,
+    #174638 60%,
+    #285b49 100%
+  );
+  color: #fff;
+  border: 1px solid rgba(198,167,106,.35);
+  padding: 26px;
+}
+
+.balance-card h2,
+.balance-card h3 {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+.btn,
+.action-btn {
+  border-radius: 11px;
+  font-weight: 600;
+  transition: background .2s ease,
+              transform .2s ease;
+}
+
+button:active,
+.btn:active {
+  transform: scale(.98);
+}
+
+input,
+select,
+textarea {
+  border-radius: 10px;
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #b79a60;
+  outline-offset: 3px;
+}
+
+.transaction-row {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8ece9;
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+dialog {
+  border: 1px solid var(--cc-border);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(16,26,37,.18);
+}
+
+dialog::backdrop {
+  background: rgba(16,26,37,.48);
+  backdrop-filter: blur(4px);
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .panel:hover {
+    box-shadow: 0 8px 26px rgba(16,26,37,.09);
+  }
+}
+
+@media (max-width: 600px) {
+  .balance-card {
+    padding: 22px;
+  }
+
+  .card,
+  .panel {
+    border-radius: 15px;
+  }
+
+  button,
+  .action-btn {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+
 </body>
 </html>
