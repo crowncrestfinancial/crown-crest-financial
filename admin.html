@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Crown Crest Financial | Administration Centre</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #101a25;
+  --emerald: #174638;
+  --gold: #c6a76a;
+  --paper: #f5f6f4;
+  --ink: #172630;
+  --muted: #71808b;
+  --border: #dce3df;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.login-layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.brand-panel {
+  background: var(--navy);
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-name {
+  font-family: Manrope, sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.brand-subtitle {
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 11px;
+}
+
+.brand-panel h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.brand-panel p {
+  color: #b8c6d0;
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 410px;
+}
+
+.eyebrow {
+  color: var(--emerald);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  margin: 24px 0 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+input:focus {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--emerald);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.security-note {
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+#message {
+  font-size: 14px;
+  margin-top: 15px;
+  color: #a33636;
+}
+
+#workspace {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+[hidden] { display: none !important; }
+
+@media(max-width: 760px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 30px;
+  }
+
+  .brand-panel h1 {
+    font-size: 30px;
+    margin-top: 30px;
+  }
+
+  .login-panel {
+    padding: 35px 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main id="loginScreen" class="login-layout">
+
+  <section class="brand-panel">
+    <div>
+      <div class="brand-name">CROWN CREST</div>
+      <div class="brand-subtitle">FINANCIAL</div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="color:#c6a76a">
+        Administration & Operations
+      </div>
+
+      <h1>Precision in every operation.</h1>
+
+      <p>
+        A centralized workspace for account
+        administration, operational oversight,
+        financial reporting and security management.
+      </p>
+    </div>
+
+    <small>Restricted administrative access</small>
+  </section>
+
+  <section class="login-panel">
+    <form id="loginForm" class="login-form">
+      <div class="eyebrow">Authorized personnel</div>
+
+      <h2>Administrator sign in</h2>
+
+      <p class="muted">
+        Enter your authorized account credentials
+        to access the administration centre.
+      </p>
+
+      <label for="email">Email address</label>
+      <input id="email" type="email"
+        autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+        autocomplete="current-password" required>
+
+      <button id="loginButton" type="submit">
+        Sign in securely
+      </button>
+
+      <div id="message" role="alert"></div>
+
+      <div class="security-note">
+        Access is restricted to authorized administrators.
+        Account permissions are verified through the
+        authentication service.
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<section id="workspace" hidden>
+  <div class="eyebrow">Crown Crest Financial</div>
+  <h2>Administration Centre</h2>
+  <p id="adminRole"></p>
+  <p class="muted">
+    Administrator authentication successful.
+    Operational modules will be connected here.
+  </p>
+  <button id="logoutButton">Sign out</button>
+</section>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+
+const supabase = createClient(
+  'https://fltosshzfgndwgtpgrbt.supabase.co',
+  'sb_publishable_uZ9uX_OVx7EjcN4vanQaLA_n4gSxIXr'
+);
+
+);
+
+const form = document.getElementById('loginForm');
+const message = document.getElementById('message');
+const button = document.getElementById('loginButton');
+
+async function verifyAdmin() {
+  const { data, error } =
+    await supabase.rpc('get_admin_role');
+
+  if (error || !data) {
+    await supabase.auth.signOut();
+    throw new Error('Administrator access denied.');
+  }
+
+  document.getElementById('adminRole').textContent =
+    'Authorized role: ' + data.replaceAll('_', ' ');
+
+  document.getElementById('loginScreen').hidden = true;
+  document.getElementById('workspace').hidden = false;
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  message.textContent = '';
+  button.disabled = true;
+  button.textContent = 'Verifying access...';
+
+  try {
+    const { error } =
+      await supabase.auth.signInWithPassword({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value
+      });
+
+    if (error) {
+      throw new Error('Unable to sign in. Check your credentials.');
+    }
+
+    await verifyAdmin();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    document.getElementById('password').value = '';
+    button.disabled = false;
+    button.textContent = 'Sign in securely';
+  }
+});
+
+document.getElementById('logoutButton')
+.addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  location.reload();
+});
+</script>
+
+</body>
+</html>
