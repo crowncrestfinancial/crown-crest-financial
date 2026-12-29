@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#102438">
 <title>Overview | Crown Crest Financial</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
@@ -15,620 +15,671 @@
   --navy:#102438;
   --green:#153e35;
   --gold:#c6a76a;
-  --muted:#75808b;
-  --border:#e5e9eb;
-  --background:#f5f6f8;
+  --background:#f4f6f5;
+  --border:#e1e7e4;
+  --muted:#718079;
+  --white:#ffffff;
 }
+
 * {box-sizing:border-box}
+html {scroll-behavior:smooth}
+
 body {
   margin:0;
   background:var(--background);
   color:var(--navy);
-  font-family:'DM Sans',Arial,sans-serif;
-  font-size:14px;
+  font:14px 'DM Sans',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-button,a {font:inherit}
+
+button,a,select {font:inherit}
 button {cursor:pointer}
-a {color:inherit;text-decoration:none}
+a {text-decoration:none;color:inherit}
 button:focus-visible,a:focus-visible {
   outline:3px solid var(--gold);
   outline-offset:3px;
 }
+
 header {
   height:76px;
   background:white;
+  border-top:3px solid var(--gold);
   border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 28px;
+  padding:0 30px;
   position:sticky;
   top:0;
   z-index:20;
 }
+
 .brand {
   display:flex;
   align-items:center;
   gap:10px;
 }
-.brand i,.brand svg {color:var(--gold)}
-.brand strong {
-  font-family:Georgia,serif;
-  font-size:19px;
-  letter-spacing:1px;
+
+.emblem {
+  width:40px;
+  height:44px;
+  flex-shrink:0;
 }
-.brand small {
-  display:block;
+
+.brand-name {
+  font-family:'Libre Baskerville',Georgia,serif;
+  font-size:17px;
+  letter-spacing:.6px;
+}
+
+.brand-subtitle {
   font-size:9px;
   letter-spacing:4px;
-  text-align:center;
-  margin-top:3px;
+  margin-top:4px;
 }
+
 .header-actions {
-  display:flex;
-  align-items:center;
-  gap:18px;
-}
-.icon-button {
-  border:0;
-  background:transparent;
-  color:inherit;
-  display:grid;
-  place-items:center;
-  padding:8px;
-}
-.avatar {
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:#e5eee9;
-  color:var(--green);
-  border:0;
-  font-weight:700;
-}
-.layout {
-  max-width:1450px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:220px 1fr;
-}
-aside {
-  padding:28px 16px;
-  border-right:1px solid var(--border);
-  background:white;
-  min-height:calc(100vh - 76px);
-}
-.nav-item {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:15px;
-  border-radius:7px;
-  margin-bottom:5px;
-  color:#54616d;
-}
-.nav-item.active {
-  background:#eaf1ed;
-  color:var(--green);
-  font-weight:700;
-}
-.nav-item svg {width:19px}
-main {
-  padding:30px;
-  max-width:1100px;
-  width:100%;
-  margin:auto;
-}
-.notice {
-  font-size:11px;
-  color:#52616c;
-  background:#e9edf0;
-  border-radius:5px;
-  padding:9px 12px;
-  margin-bottom:24px;
-}
-.date {
-  font-size:12px;
-  color:var(--muted);
-}
-h1 {
-  font-size:29px;
-  letter-spacing:-1px;
-  margin:8px 0;
-}
-.subtitle {
-  color:var(--muted);
-  margin:0 0 25px;
-}
-.balance {
-  background:var(--green);
-  color:white;
-  border-radius:12px;
-  padding:25px;
-  position:relative;
-  overflow:hidden;
-}
-.balance::after {
-  content:"";
-  position:absolute;
-  width:260px;
-  height:260px;
-  right:-100px;
-  top:-100px;
-  border:1px solid #ffffff20;
-  border-radius:50%;
-  box-shadow:
-    0 0 0 25px #ffffff06,
-    0 0 0 50px #ffffff06;
-  pointer-events:none;
-}
-.balance-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  color:#c7dbd2;
-  font-size:12px;
-  position:relative;
-  z-index:1;
-}
-.amount {
-  font-size:34px;
-  font-weight:600;
-  letter-spacing:-1px;
-  margin:16px 0;
-}
-.account-details {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-top:1px solid #ffffff26;
-  padding-top:17px;
-  color:#d0e0d8;
-  font-size:12px;
-}
-.panel {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:20px;
-  margin-top:22px;
-}
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:18px;
-}
-h2 {font-size:17px;margin:0}
-.section-heading button {
-  background:none;
-  border:0;
-  color:var(--green);
-  font-size:12px;
-  font-weight:600;
-}
-.actions {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.action {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  text-align:left;
-  min-height:75px;
-  padding:15px;
-  background:#f8faf9;
-  border:1px solid #e1e9e4;
-  border-radius:8px;
-  color:var(--navy);
-  font-weight:500;
-  transition:background .2s;
-}
-.action:hover {background:#eaf1ed}
-.action svg {
-  width:23px;
-  color:var(--green);
-  flex-shrink:0;
-}
-.transaction {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:16px 0;
-  border-bottom:1px solid var(--border);
-}
-.transaction:last-child {border:0}
-.transaction-icon {
-  background:#edf2ef;
-  color:var(--green);
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-}
-.transaction-icon svg {width:19px}
-.transaction-details {flex:1}
-.transaction-details strong {
-  display:block;
-  font-size:13px;
-  font-weight:600;
-}
-.transaction-details small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-.transaction-amount {
-  font-size:13px;
-  font-weight:700;
-}
-.credit {color:#23734b}
-.support {
   display:flex;
   align-items:center;
   gap:14px;
 }
-.support div {flex:1}
-.support p {
-  color:var(--muted);
-  font-size:12px;
-  margin:6px 0 0;
+
+.icon-button {
+  background:none;
+  border:0;
+  color:inherit;
+  padding:8px;
+  display:grid;
+  place-items:center;
 }
-.mobile-nav {display:none}
-footer {
-  text-align:center;
-  padding:25px 0;
+
+.icon-button svg {width:21px}
+
+.avatar {
+  background:#e5eee9;
+  color:var(--green);
+  border:1px solid #d4e2da;
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  font-weight:700;
+}
+
+.layout {
+  max-width:1500px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:225px 1fr;
+}
+
+aside {
+  background:white;
+  border-right:1px solid var(--border);
+  padding:30px 15px;
+  min-height:calc(100vh - 76px);
+}
+
+.nav-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  padding:15px 12px;
+}
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  margin-bottom:5px;
+  border-radius:7px;
+  color:#53645d;
+}
+
+.nav-link svg {width:19px}
+
+.nav-link.active {
+  background:#eaf1ed;
+  color:var(--green);
+  font-weight:700;
+  border-left:3px solid var(--green);
+}
+
+main {
+  padding:30px;
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+}
+
+.notice {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  border:1px solid #dce5df;
+  background:#edf2ee;
+  border-radius:6px;
+  color:#52665a;
+  font-size:11px;
+  line-height:1.5;
+  margin-bottom:24px;
+}
+
+.notice svg {
+  width:16px;
+  flex-shrink:0;
+}
+
+.eyebrow {
   color:var(--muted);
   font-size:11px;
+  font-weight:600;
+  letter-spacing:.5px;
 }
-dialog {
-  border:1px solid var(--border);
+
+h1 {
+  margin:7px 0;
+  font-size:30px;
+  letter-spacing:-1.2px;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin:0 0 24px;
+  line-height:1.6;
+}
+
+.account-card {
+  position:relative;
+  overflow:hidden;
+  background:#153e35;
   border-radius:14px;
-  padding:25px;
-  width:min(400px,90vw);
+  padding:26px;
+  color:white;
+  box-shadow:0 6px 20px #153e351c;
+}
+
+.account-card::before {
+  content:"";
+  position:absolute;
+  right:-90px;
+  top:-90px;
+  width:260px;
+  height:260px;
+  border:1px solid #c6a76a40;
+  border-radius:50%;
+  box-shadow:
+    0 0 0 20px #ffffff05,
+    0 0 0 40px #ffffff04,
+    0 0 0 60px #ffffff03;
+  pointer-events:none;
+}
+
+.account-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+}
+
+.account-type {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#e0d1a8;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.account-type svg {width:17px}
+
+.balance-label {
+  font-size:12px;
+  color:#c3d6cc;
+  margin-top:26px;
+}
+
+.balance-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:8px 0 24px;
+}
+
+.amount {
+  font-size:36px;
+  font-weight:600;
+  letter-spacing:-1.5px;
+  font-variant-numeric:tabular-nums;
+}
+
+.account-bottom {
+  border-top:1px solid #ffffff25;
+  padding-top:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#d5e3db;
+  font-size:12px;
+}
+
+.account-bottom small {
+  display:block;
+  color:#a8c1b3;
+  margin-bottom:5px;
+}
+
+.currency {
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  padding:7px 10px;
+  border-radius:5px;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  margin-top:22px;
+  scroll-margin-top:95px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+h2 {
+  font-size:17px;
+  margin:0;
+  letter-spacing:-.4px;
+}
+
+.section-note {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+}
+
+.action {
+  text-align:left;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+  min-height:115px;
   color:var(--navy);
 }
+
+.action:hover {
+  background:#f6f9f7;
+  border-color:#a6baad;
+}
+
+.action-icon {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  background:#edf3ef;
+  color:var(--green);
+  border-radius:8px;
+  margin-bottom:12px;
+}
+
+.action-icon svg {
+  width:21px;
+  stroke-width:1.7;
+}
+
+.action strong {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+}
+
+.action small {
+  display:block;
+  font-size:10px;
+  line-height:1.5;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.insights {
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:18px;
+}
+
+.insights .panel {height:auto}
+
+.metric {
+  font-size:27px;
+  font-weight:700;
+  margin:8px 0;
+  letter-spacing:-.7px;
+}
+
+.chart {
+  height:115px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:15px;
+}
+
+.bar-column {
+  height:100%;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+}
+
+.bar {
+  width:70%;
+  max-width:30px;
+  border-radius:4px 4px 0 0;
+  background:#8da99a;
+}
+
+.bar.current {background:var(--green)}
+
+.bar-column small {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.progress {
+  height:7px;
+  background:#e8eeea;
+  border-radius:10px;
+  overflow:hidden;
+  margin:16px 0 10px;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  width:65%;
+  background:var(--green);
+  border-radius:10px;
+}
+
+.detail-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.text-button {
+  background:none;
+  border:0;
+  padding:0;
+  color:var(--green);
+  font-weight:600;
+  font-size:12px;
+}
+
+.investment {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.investment-copy {flex:1}
+
+.investment-copy p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin:7px 0;
+}
+
+.investment-icon {
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  background:#edf3ef;
+  color:var(--green);
+  border-radius:10px;
+  flex-shrink:0;
+}
+
+.risk-note {
+  border-top:1px solid var(--border);
+  margin-top:15px;
+  padding-top:12px;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.transaction {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.transaction:last-child {border:0}
+
+.transaction-icon {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#edf3ef;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+
+.transaction-icon svg {width:19px}
+
+.transaction-info {flex:1}
+
+.transaction-info strong {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+}
+
+.transaction-info small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.transaction-amount {
+  text-align:right;
+  font-weight:700;
+  font-size:13px;
+}
+
+.credit {color:#28734e}
+
+.sample-label {
+  display:block;
+  font-weight:400;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.support-panel {
+  background:#fafbf9;
+  border-left:3px solid var(--gold);
+}
+
+.support-top {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.support-top p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:6px 0;
+}
+
+.support-buttons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:17px;
+}
+
+.support-buttons button {
+  background:white;
+  color:var(--green);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:13px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:12px;
+}
+
+.support-buttons svg {width:17px}
+
+footer {
+  padding:30px 0;
+  color:var(--muted);
+  text-align:center;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.mobile-nav {display:none}
+
+dialog {
+  width:min(420px,90vw);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  color:var(--navy);
+}
+
 dialog::backdrop {background:#10243880}
-dialog p {line-height:1.7;color:#657080}
+
+dialog p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
 .close {
-  width:100%;
-  padding:12px;
   background:var(--green);
   color:white;
   border:0;
   border-radius:7px;
+  width:100%;
+  padding:13px;
+  font-weight:600;
 }
-@media(max-width:760px) {
-  header {height:66px;padding:0 17px}
-  .brand strong {font-size:16px}
-  .brand small {font-size:8px}
-  .header-actions {gap:8px}
+
+@media(max-width:800px) {
+  header {
+    height:68px;
+    padding:0 15px;
+  }
+
+  .brand-name {font-size:13px}
+  .brand-subtitle {font-size:8px;letter-spacing:3px}
+  .emblem {width:32px;height:37px}
+  .header-actions {gap:5px}
   .layout {display:block}
   aside {display:none}
-  main {padding:22px 16px 90px}
+
+  main {
+    padding:20px 15px 100px;
+  }
+
   h1 {font-size:25px}
-  .balance {padding:22px}
-  .amount {font-size:31px}
-  .actions {grid-template-columns:repeat(2,1fr)}
-  .panel {padding:16px}
-  .action {min-height:72px;padding:12px;font-size:13px}
+  .account-card {padding:22px}
+  .amount {font-size:32px}
+  .panel {padding:17px;margin-top:17px}
+
+  .actions {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .action {min-height:108px;padding:13px}
+
+  .insights {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
   .mobile-nav {
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
     position:fixed;
     bottom:0;
     left:0;
     right:0;
     z-index:30;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
     background:white;
     border-top:1px solid var(--border);
-    padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+    padding:12px 3px calc(12px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 15px #10243808;
   }
+
   .mobile-nav button {
+    position:relative;
     border:0;
     background:none;
-    color:var(--muted);
+    color:#77857d;
+    font-size:10px;
     display:flex;
     flex-direction:column;
     align-items:center;
     gap:6px;
-    font-size:10px;
   }
-  .mobile-nav button.active {
-    color:var(--green);
-    font-weight:700;
-  } 
-/* CROWN CREST — PREMIUM DESIGN UPGRADE */
-
-:root {
-  --navy:#102438;
-  --green:#153e35;
-  --gold:#c6a76a;
-  --background:#f4f5f3;
-  --border:#e3e7e5;
-  --muted:#687681;
-}
-
-body {
-  -webkit-font-smoothing:antialiased;
-  font-feature-settings:"tnum";
-}
-
-header {
-  border-top:3px solid var(--gold);
-  box-shadow:0 2px 12px #10243806;
-}
-
-.brand {
-  gap:12px;
-}
-
-.brand svg {
-  width:30px;
-  height:30px;
-  stroke-width:1.5;
-}
-
-.brand strong {
-  letter-spacing:1.5px;
-}
-
-.avatar {
-  border:1px solid #c9d9d0;
-}
-
-h1 {
-  font-weight:700;
-  letter-spacing:-1.2px;
-}
-
-.subtitle {
-  font-size:13px;
-  line-height:1.6;
-}
-
-.notice {
-  background:#edf0ed;
-  border-left:3px solid #81998a;
-  border-radius:4px;
-  line-height:1.6;
-}
-
-.balance {
-  background:linear-gradient(
-    115deg,
-    #102f29 0%,
-    #194638 65%,
-    #245746 100%
-  );
-  border:1px solid #527362;
-  border-radius:15px;
-  box-shadow:0 8px 20px #153e351a;
-  padding:27px;
-}
-
-.balance::before {
-  content:"";
-  position:absolute;
-  top:0;
-  left:24px;
-  right:24px;
-  height:2px;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    #c6a76a,
-    transparent
-  );
-}
-
-.balance::after {
-  width:300px;
-  height:300px;
-  right:-130px;
-  top:-140px;
-  border:1px solid #c6a76a35;
-  box-shadow:
-    0 0 0 18px #ffffff03,
-    0 0 0 36px #ffffff04,
-    0 0 0 54px #ffffff03;
-}
-
-.balance-top {
-  letter-spacing:1.1px;
-  font-size:10px;
-  font-weight:600;
-}
-
-.amount {
-  font-size:38px;
-  font-weight:600;
-  margin:18px 0 22px;
-  font-variant-numeric:tabular-nums;
-}
-
-.account-details {
-  letter-spacing:.2px;
-  font-size:11px;
-}
-
-.panel {
-  border-radius:12px;
-  box-shadow:0 3px 12px #10243804;
-  margin-top:20px;
-  scroll-margin-top:90px;
-}
-
-.section-heading h2 {
-  font-size:17px;
-  letter-spacing:-.4px;
-}
-
-.actions {
-  gap:11px;
-}
-
-.action {
-  background:#ffffff;
-  border:1px solid #e1e6e3;
-  border-radius:10px;
-  min-height:84px;
-  padding:16px;
-  font-weight:600;
-  box-shadow:0 2px 5px #10243803;
-  transition:
-    background .18s,
-    border-color .18s,
-    box-shadow .18s;
-}
-
-.action:hover {
-  background:#f3f7f4;
-  border-color:#a4b8aa;
-  box-shadow:0 3px 8px #153e350a;
-}
-
-.action svg {
-  width:23px;
-  height:23px;
-  stroke-width:1.6;
-}
-
-.transaction {
-  padding:18px 0;
-}
-
-.transaction-icon {
-  background:#edf3ef;
-  border:1px solid #e0e9e3;
-  width:44px;
-  height:44px;
-}
-
-.transaction-details strong {
-  font-size:13px;
-}
-
-.transaction-details small {
-  font-size:11px;
-  letter-spacing:.1px;
-}
-
-.transaction-amount {
-  font-variant-numeric:tabular-nums;
-}
-
-.support {
-  background:#fafbf9;
-  border-left:3px solid var(--gold);
-  padding:22px;
-}
-
-.support > svg {
-  color:var(--green);
-  width:28px;
-  height:28px;
-  stroke-width:1.5;
-}
-
-.nav-item {
-  border-radius:8px;
-}
-
-.nav-item.active {
-  border-left:3px solid var(--green);
-}
-
-.mobile-nav {
-  box-shadow:0 -4px 18px #10243808;
-}
-
-.mobile-nav button.active svg {
-  stroke-width:2.4;
-}
-
-.mobile-nav button.active {
-  position:relative;
-}
-
-.mobile-nav button.active::before {
-  content:"";
-  position:absolute;
-  top:-12px;
-  width:24px;
-  height:3px;
-  background:var(--green);
-  border-radius:0 0 4px 4px;
-}
-
-dialog {
-  box-shadow:0 20px 60px #10243826;
-}
-
-.close {
-  font-weight:600;
-  min-height:45px;
-}
-
-@media(max-width:760px) {
-  header {
-    padding:0 16px;
-    height:68px;
-  }
-
-  main {
-    padding:23px 16px 100px;
-  }
-
-  .brand {
-    gap:8px;
-  }
-
-  .brand svg {
-    width:26px;
-    height:26px;
-  }
-
-  .brand strong {
-    font-size:15px;
-    letter-spacing:1px;
-  }
-
-  .balance {
-    padding:23px;
-  }
-
-  .amount {
-    font-size:34px;
-  }
-
-  .action {
-    min-height:82px;
-    padding:13px;
-    font-size:12px;
-    gap:8px;
-  }
-
-  .action svg {
-    width:21px;
-    height:21px;
-  }
-
-  .panel {
-    padding:17px;
-  }
-
-  .support {
-    padding:18px;
-  }
-}
 
   .mobile-nav svg {width:21px}
+
+  .mobile-nav .active {
+    color:var(--green);
+    font-weight:700;
+  }
+
+  .mobile-nav .active::before {
+    content:"";
+    position:absolute;
+    top:-12px;
+    width:25px;
+    height:3px;
+    background:var(--green);
+    border-radius:0 0 4px 4px;
+  }
 }
 </style>
 </head>
@@ -637,22 +688,33 @@ dialog {
 
 <header>
   <a class="brand" href="index.html">
-    <i data-lucide="crown"></i>
+    <svg class="emblem" viewBox="0 0 48 54"
+      fill="none" aria-hidden="true">
+      <path d="M4 5H44V29C44 39 33 47 24 51C15 47 4 39 4 29Z"
+        fill="#153e35" stroke="#c6a76a" stroke-width="1.5"/>
+      <path d="M12 17L18 23L24 13L30 23L36 17L33 32H15Z"
+        fill="#c6a76a"/>
+      <path d="M16 36H32" stroke="#c6a76a" stroke-width="2"/>
+    </svg>
+
     <div>
-      <strong>CROWN CREST</strong>
-      <small>FINANCIAL</small>
+      <div class="brand-name">CROWN CREST</div>
+      <div class="brand-subtitle">FINANCIAL</div>
     </div>
   </a>
 
   <div class="header-actions">
-    <button class="icon-button"
-      aria-label="Notifications"
+    <button class="icon-button" aria-label="Language"
+      onclick="preview('Language preferences')">
+      <i data-lucide="globe"></i>
+    </button>
+
+    <button class="icon-button" aria-label="Notifications"
       onclick="preview('Notifications')">
       <i data-lucide="bell"></i>
     </button>
 
-    <button class="avatar"
-      aria-label="Profile"
+    <button class="avatar" aria-label="Profile"
       onclick="preview('Profile and settings')">
       JM
     </button>
@@ -662,124 +724,287 @@ dialog {
 <div class="layout">
 
 <aside>
-  <a class="nav-item active" href="dashboard.html">
+  <div class="nav-label">WORKSPACE</div>
+
+  <a class="nav-link active" href="#overview">
     <i data-lucide="house"></i> Overview
   </a>
-  <a class="nav-item" href="#activity">
+
+  <a class="nav-link" href="#activity">
     <i data-lucide="list"></i> Activity
   </a>
-  <a class="nav-item" href="#services">
+
+  <a class="nav-link" href="#services">
     <i data-lucide="layout-grid"></i> Services
   </a>
-  <a class="nav-item" href="#support">
-    <i data-lucide="headset"></i> Support
+
+  <a class="nav-link" href="#insights">
+    <i data-lucide="chart-no-axes-combined"></i> Insights
+  </a>
+
+  <a class="nav-link" href="#investments">
+    <i data-lucide="chart-line"></i> Investments
+  </a>
+
+  <div class="nav-label">PREFERENCES</div>
+
+  <a class="nav-link" href="#services">
+    <i data-lucide="settings"></i> Settings
+  </a>
+
+  <a class="nav-link" href="#support">
+    <i data-lucide="headset"></i> Client services
   </a>
 </aside>
 
-<main>
+<main id="overview">
 
 <div class="notice">
-  Demonstration environment — no real funds or financial transactions.
+  <i data-lucide="info"></i>
+  Demonstration environment. All financial figures
+  and activity are illustrative. No real funds are held.
 </div>
 
-<div class="date" id="today"></div>
+<div class="eyebrow" id="today"></div>
 
 <h1 id="greeting">Welcome, James.</h1>
 
 <p class="subtitle">
-  Here's your financial overview.
+  Your finances, thoughtfully organised.
 </p>
 
-<section class="balance">
-  <div class="balance-top">
-    <span>DEMO ACCOUNT BALANCE</span>
+<section class="account-card">
+  <div class="account-top">
+    <div class="account-type">
+      <i data-lucide="crown"></i>
+      PERSONAL OVERVIEW
+    </div>
 
-    <button class="icon-button"
-      id="visibility"
-      aria-label="Hide balance"
-      onclick="toggleBalance()">
+    <span class="currency">USD</span>
+  </div>
+
+  <div class="balance-label">Illustrative account balance</div>
+
+  <div class="balance-row">
+    <div class="amount" id="balanceAmount">$24,850.00</div>
+
+    <button class="icon-button" id="visibility"
+      aria-label="Hide balance" onclick="toggleBalance()">
       <i data-lucide="eye"></i>
     </button>
   </div>
 
-  <div class="amount" id="balanceAmount">
-    $24,850.00
-  </div>
+  <div class="account-bottom">
+    <div>
+      <small>Sample account</small>
+      Personal · •••• 0001
+    </div>
 
-  <div class="account-details">
-    <span>USD · Sample personal account</span>
-    <span>•••• 0001</span>
+    <div>
+      <small>Account currency</small>
+      US Dollar
+    </div>
   </div>
 </section>
 
 <section class="panel" id="services">
-
   <div class="section-heading">
-    <h2>Quick actions</h2>
+    <h2>Financial services</h2>
+    <span class="section-note">Explore</span>
   </div>
 
   <div class="actions">
 
-    <button class="action" onclick="preview('Transfer preview')">
-      Send money
-      <i data-lucide="arrow-up-right"></i>
+    <button class="action" onclick="preview('Payments and transfers')">
+      <span class="action-icon">
+        <i data-lucide="arrow-left-right"></i>
+      </span>
+      <strong>Payments & Transfers</strong>
+      <small>Explore payment options</small>
     </button>
 
-    <button class="action" onclick="preview('Funding preview')">
-      Add funds
-      <i data-lucide="wallet"></i>
+    <button class="action" onclick="preview('Account funding')">
+      <span class="action-icon">
+        <i data-lucide="wallet"></i>
+      </span>
+      <strong>Account Funding</strong>
+      <small>Funding options preview</small>
     </button>
 
     <button class="action" onclick="preview('Card management')">
-      Manage cards
-      <i data-lucide="credit-card"></i>
+      <span class="action-icon">
+        <i data-lucide="credit-card"></i>
+      </span>
+      <strong>Cards & Management</strong>
+      <small>Explore card controls</small>
     </button>
 
-    <button class="action" onclick="preview('Savings planner')">
-      Savings
-      <i data-lucide="piggy-bank"></i>
+    <button class="action" onclick="goTo('savings')">
+      <span class="action-icon">
+        <i data-lucide="piggy-bank"></i>
+      </span>
+      <strong>Savings & Goals</strong>
+      <small>Plan for your future</small>
     </button>
 
-    <button class="action" onclick="preview('Investment education')">
-      Investments
-      <i data-lucide="chart-no-axes-combined"></i>
+    <button class="action" onclick="goTo('investments')">
+      <span class="action-icon">
+        <i data-lucide="chart-no-axes-combined"></i>
+      </span>
+      <strong>Wealth & Investments</strong>
+      <small>Explore financial markets</small>
     </button>
 
-    <button class="action" onclick="preview('Activity records')">
-      Statements
-      <i data-lucide="file-text"></i>
+    <button class="action" onclick="preview('Statements and documents')">
+      <span class="action-icon">
+        <i data-lucide="file-text"></i>
+      </span>
+      <strong>Statements</strong>
+      <small>Activity and documents</small>
     </button>
 
-    <button class="action" onclick="preview('Security settings')">
-      Security
-      <i data-lucide="shield-check"></i>
+    <button class="action" onclick="preview('Security and privacy')">
+      <span class="action-icon">
+        <i data-lucide="shield-check"></i>
+      </span>
+      <strong>Security & Privacy</strong>
+      <small>Account protection</small>
     </button>
 
-    <button class="action" onclick="preview('Account preferences')">
-      Settings
-      <i data-lucide="settings"></i>
+    <button class="action" onclick="preview('Account settings')">
+      <span class="action-icon">
+        <i data-lucide="settings"></i>
+      </span>
+      <strong>Preferences</strong>
+      <small>Personalise your experience</small>
     </button>
 
   </div>
 </section>
 
-<section class="panel" id="activity">
+<div class="insights" id="insights">
+
+  <section class="panel">
+    <div class="section-heading">
+      <h2>Spending insights</h2>
+      <span class="section-note">Sample data</span>
+    </div>
+
+    <div class="section-note">Illustrative monthly spending</div>
+    <div class="metric">$1,284.50</div>
+
+    <div class="chart" aria-label="Illustrative weekly spending chart">
+      <div class="bar-column">
+        <div class="bar" style="height:42%"></div>
+        <small>Mon</small>
+      </div>
+      <div class="bar-column">
+        <div class="bar" style="height:68%"></div>
+        <small>Tue</small>
+      </div>
+      <div class="bar-column">
+        <div class="bar" style="height:34%"></div>
+        <small>Wed</small>
+      </div>
+      <div class="bar-column">
+        <div class="bar" style="height:83%"></div>
+        <small>Thu</small>
+      </div>
+      <div class="bar-column">
+        <div class="bar current" style="height:60%"></div>
+        <small>Fri</small>
+      </div>
+      <div class="bar-column">
+        <div class="bar" style="height:28%"></div>
+        <small>Sat</small>
+      </div>
+      <div class="bar-column">
+        <div class="bar" style="height:45%"></div>
+        <small>Sun</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="savings">
+    <div class="section-heading">
+      <h2>Savings goals</h2>
+      <i data-lucide="target"></i>
+    </div>
+
+    <div class="section-note">Example emergency fund</div>
+    <div class="metric">$6,500.00</div>
+
+    <div class="progress"><span></span></div>
+
+    <div class="detail-row">
+      <span>65% of goal</span>
+      <span>Target: $10,000</span>
+    </div>
+
+    <p class="risk-note">
+      Illustrative savings progress, not deposited funds.
+    </p>
+
+    <button class="text-button"
+      onclick="preview('Savings planner')">
+      Explore savings goals
+    </button>
+  </section>
+
+</div>
+
+<section class="panel" id="investments">
 
   <div class="section-heading">
+    <h2>Wealth & Investments</h2>
+  </div>
+
+  <div class="investment">
+    <div class="investment-icon">
+      <i data-lucide="chart-line"></i>
+    </div>
+
+    <div class="investment-copy">
+      <strong>Invest with understanding</strong>
+      <p>
+        Explore investment principles, portfolio allocation
+        and long-term financial planning.
+      </p>
+
+      <button class="text-button"
+        onclick="preview('Investment education centre')">
+        Explore investments
+      </button>
+    </div>
+  </div>
+
+  <div class="risk-note">
+    Investments involve risk, including possible loss
+    of capital. Returns are not guaranteed.
+    No investment execution is available here.
+  </div>
+
+</section>
+
+<section class="panel" id="activity">
+  <div class="section-heading">
     <h2>Recent activity</h2>
-    <span class="date">Sample records</span>
+    <span class="section-note">Sample records</span>
   </div>
 
   <div class="transaction">
     <div class="transaction-icon">
       <i data-lucide="arrow-down-left"></i>
     </div>
-    <div class="transaction-details">
+
+    <div class="transaction-info">
       <strong>Example incoming transfer</strong>
-      <small>Illustrative credit</small>
+      <small>Transfer · Illustrative credit</small>
     </div>
+
     <div class="transaction-amount credit">
       +$1,250.00
+      <span class="sample-label">Sample</span>
     </div>
   </div>
 
@@ -787,12 +1012,15 @@ dialog {
     <div class="transaction-icon">
       <i data-lucide="shopping-bag"></i>
     </div>
-    <div class="transaction-details">
+
+    <div class="transaction-info">
       <strong>Example online purchase</strong>
-      <small>Illustrative card payment</small>
+      <small>Shopping · Illustrative payment</small>
     </div>
+
     <div class="transaction-amount">
       −$84.50
+      <span class="sample-label">Sample</span>
     </div>
   </div>
 
@@ -800,62 +1028,96 @@ dialog {
     <div class="transaction-icon">
       <i data-lucide="repeat"></i>
     </div>
-    <div class="transaction-details">
+
+    <div class="transaction-info">
       <strong>Example subscription</strong>
-      <small>Illustrative recurring payment</small>
+      <small>Entertainment · Recurring payment</small>
     </div>
+
     <div class="transaction-amount">
       −$15.49
+      <span class="sample-label">Sample</span>
     </div>
   </div>
 
 </section>
 
-<section class="panel support" id="support">
-  <i data-lucide="headset"></i>
-  <div>
-    <h2>How can we help?</h2>
-    <p>Explore support and account assistance.</p>
+<section class="panel support-panel" id="support">
+
+  <div class="support-top">
+    <div class="investment-icon">
+      <i data-lucide="headset"></i>
+    </div>
+
+    <div>
+      <h2>Client services</h2>
+      <p>
+        Personal assistance, account guidance
+        and answers when you need them.
+      </p>
+    </div>
   </div>
-  <button class="icon-button"
-    aria-label="Support"
-    onclick="preview('Help and support')">
-    <i data-lucide="chevron-right"></i>
-  </button>
+
+  <div class="support-buttons">
+    <button onclick="preview('Contact support')">
+      <i data-lucide="messages-square"></i>
+      Contact support
+    </button>
+
+    <button onclick="preview('Help centre')">
+      <i data-lucide="book-open"></i>
+      Help centre
+    </button>
+  </div>
+
 </section>
 
 <footer>
   Crown Crest Financial<br>
-  Financial platform demonstration
+  Financial platform demonstration<br>
+  No regulated banking services are provided.
 </footer>
 
 </main>
 </div>
 
 <nav class="mobile-nav" aria-label="Main navigation">
-  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <i data-lucide="house"></i>Home
+
+  <button class="active" onclick="goTo('overview')">
+    <i data-lucide="house"></i>
+    Home
   </button>
+
   <button onclick="goTo('activity')">
-    <i data-lucide="list"></i>Activity
+    <i data-lucide="list"></i>
+    Activity
   </button>
-  <button onclick="preview('Transfer preview')">
-    <i data-lucide="arrow-left-right"></i>Payments
+
+  <button onclick="preview('Payments and transfers')">
+    <i data-lucide="arrow-left-right"></i>
+    Payments
   </button>
+
   <button onclick="goTo('services')">
-    <i data-lucide="layout-grid"></i>Services
+    <i data-lucide="layout-grid"></i>
+    Services
   </button>
+
   <button onclick="goTo('support')">
-    <i data-lucide="headset"></i>Help
+    <i data-lucide="headset"></i>
+    Help
   </button>
+
 </nav>
 
 <dialog id="previewDialog">
   <h2 id="dialogTitle"></h2>
+
   <p>
-    This feature is currently a design preview.
+    This section is currently a demonstration preview.
     No financial operation will be performed.
   </p>
+
   <button class="close"
     onclick="document.getElementById('previewDialog').close()">
     Return to overview
@@ -914,7 +1176,7 @@ function preview(title) {
 function goTo(id) {
   document.getElementById(id).scrollIntoView({
     behavior:'smooth',
-    block:'center'
+    block:'start'
   });
 }
 
